@@ -1,0 +1,70 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { mobileNav, nav } from "@/lib/content";
+import TLink from "@/components/ui/TLink";
+
+export default function SiteNav() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => setOpen(false), [pathname]);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("menu-lock", open);
+    if (open) document.querySelector("#nav")?.classList.add("sc");
+    return () => document.documentElement.classList.remove("menu-lock");
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  return (
+    <>
+      <nav id="nav" aria-label="Primary">
+        <TLink className="lg" href="/" aria-label="Defoy home">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="logo-img" src="/logo.png" alt="Defoy Hotels & Resorts" />
+        </TLink>
+        <div className="nl">
+          {nav.map((item) => (
+            <TLink
+              key={item.href}
+              href={item.href}
+              className={pathname === item.href ? "on" : undefined}
+            >
+              {item.label}
+            </TLink>
+          ))}
+        </div>
+        <div className="nav-r">
+          <TLink className="btn" href="/contact">Plan Your Stay</TLink>
+          <button
+            className="bg"
+            id="bg"
+            type="button"
+            aria-expanded={open}
+            aria-controls="menu"
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? "Close" : "Menu"}
+          </button>
+        </div>
+      </nav>
+      <div className={open ? "menu o" : "menu"} id="menu" aria-hidden={!open}>
+        {mobileNav.map((item) => (
+          <TLink key={item.href} href={item.href} tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>
+            {item.label}
+          </TLink>
+        ))}
+      </div>
+    </>
+  );
+}

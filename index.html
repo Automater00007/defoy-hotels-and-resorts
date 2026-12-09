@@ -1,0 +1,641 @@
+<!doctype html>
+<!--
+DEFOY HOTELS & RESORTS: multi-page website prototype (single HTML file, hash-routed pages)
+Pages: #home  #stays  #about  #experiences  #gallery  #contact
+Stack: GSAP + ScrollTrigger (animation), Lenis (smooth scroll), Manrope + Inter (Xogul type system).
+Brand tokens (gold ramp + ivory from the Defoy logo) live in :root at the top of the <style> block.
+Content lives in the data arrays at the top of the <script> (SD stays, EXD experiences, GL gallery, JR journal, FQ faq, DS distances).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Defoy Hotels &amp; Resorts — Stays in Pahalgam, Kashmir</title>
+<meta name="description" content="Defoy Hotels &amp; Resorts runs small stays in Kashmir: Jade River Resort, Twin Towers, Still Season and Amber Resort (coming soon). Riverside rooms, mountain hotels and unhurried hospitality in the Lidder valley.">
+<meta name="theme-color" content="#241c0e">
+<meta name="author" content="Defoy Hotels &amp; Resorts">
+<link rel="canonical" href="https://defoyhotelsandresorts.com/">
+<noscript><style>.ld,.pr,.pt,.dots,.menu{display:none!important}.page{display:none!important}.page[data-page="home"]{display:block!important}nav{position:static;background:var(--iv);color:var(--ink)}.hero{height:auto;min-height:70vh}.hc{position:relative;left:auto;right:auto;bottom:auto;padding:160px 0 80px;color:var(--iv)}</style></noscript><link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Defoy Hotels &amp; Resorts">
+<meta property="og:title" content="Defoy Hotels &amp; Resorts — Stays in Pahalgam, Kashmir">
+<meta property="og:description" content="Small stays in Kashmir. A riverside resort and mountain hotels in the Lidder valley, each with its own character.">
+<meta property="og:url" content="https://defoyhotelsandresorts.com/">
+<meta property="og:image" content="https://defoyhotelsandresorts.com/assets/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jade River Resort in the snow at dusk">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Defoy Hotels &amp; Resorts — Stays in Pahalgam, Kashmir">
+<meta name="twitter:description" content="Small stays in Kashmir. A riverside resort and mountain hotels in the Lidder valley, each with its own character.">
+<meta name="twitter:image" content="https://defoyhotelsandresorts.com/assets/og-default.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/img/hero-fire.webp" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Defoy Hotels & Resorts",
+  "legalName": "Defoy Innovation Solutions Pvt Ltd",
+  "url": "https://defoyhotelsandresorts.com/",
+  "logo": "https://defoyhotelsandresorts.com/assets/logo.png",
+  "description": "Small stays in Kashmir: Jade River Resort, Twin Towers, Still Season and Amber Resort.",
+  "email": "info@defoy.in",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Pahalgam",
+    "addressRegion": "Jammu & Kashmir",
+    "postalCode": "192125",
+    "addressCountry": "IN"
+  },
+  "sameAs": [
+    "https://jaderiverresort.defoy.in/",
+    "https://twintowers.defoy.in/",
+    "https://stillseason.defoy.in/"
+  ]
+}
+</script>
+<style>
+:root{
+/* Brand tokens: gold ramp and ivory sampled from the Defoy logo. Type follows the Xogul typography system: Manrope for brand, Inter for information, Arial fallback. */
+--gd:#775611;--g:#a98c40;--gl:#d6bd7a;--iv:#faf7f2;--sd:#efe8da;--ink:#241c0e;--es:#775611;--ch:#ecdebb;
+--grad:linear-gradient(120deg,#775611,#a98c40 52%,#d6bd7a);
+--mn:"Manrope",Arial,sans-serif;--in:"Inter",Arial,sans-serif;
+--line:color-mix(in srgb,currentColor 20%,transparent);color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--iv)}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font:400 17px/1.65 var(--in);background:var(--iv);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+section,header,footer{position:relative}
+section{padding:clamp(90px,15vh,180px) 5vw}
+.iv{background:var(--iv);color:var(--ink)}.sd{background:var(--sd);color:var(--ink)}.dk{background:var(--es);color:var(--iv)}
+h1,h2{font-family:var(--mn);font-weight:700;letter-spacing:-.035em;line-height:1.02}
+h3{font-family:var(--mn);font-weight:600;letter-spacing:-.02em;line-height:1.1}
+h2{font-size:clamp(40px,6.2vw,96px);max-width:1000px}
+.lab{font:600 12px/1 var(--in);letter-spacing:.18em;text-transform:uppercase;color:var(--gd);margin-bottom:26px}
+.dk .lab,.hero .lab,.band .lab{color:var(--ch)}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}.w i{display:inline-block;font-style:normal}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;padding:17px 32px;border-radius:99px;background:var(--grad);color:#1b1306;font:600 15px var(--in);border:0;cursor:pointer}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-130%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.btn:hover::after{transform:translateX(130%)}
+.btn.gh{background:none;color:inherit;border:1px solid currentColor}.btn.gh::after{display:none}
+:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+.pr{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--grad);transform-origin:left;transform:scaleX(0);z-index:90}
+.ld{position:fixed;inset:0;z-index:100;pointer-events:none}
+.lp{position:absolute;left:0;right:0;height:50.2%;background:var(--iv)}.lp.t{top:0}.lp.b{bottom:0}
+.lgi{position:absolute;left:50%;top:50%;width:min(46vw,260px);transform:translate(-50%,-56%)}
+.lln{position:absolute;left:50%;top:calc(50% + min(14vw,92px));width:150px;height:2px;margin-left:-75px;background:var(--grad);transform-origin:left;transform:scaleX(0)}
+nav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) 5vw 14px;color:var(--iv);transition:transform .7s cubic-bezier(.2,.8,.2,1),background .5s,color .5s}
+nav.sc{background:rgba(250,247,242,.88);backdrop-filter:blur(16px);color:var(--ink)}nav.hd{transform:translateY(-110%)}
+.lg img{height:54px;display:block;filter:brightness(0) invert(1) drop-shadow(0 2px 7px rgba(20,14,4,.45));transition:filter .4s}
+nav.sc .lg img{filter:none}
+.nl{display:flex;gap:34px;font:500 14px var(--in)}.nl a{opacity:.85;transition:opacity .3s}.nl a:hover{opacity:1}
+.nav-r{display:flex;gap:12px;align-items:center}
+.nav-r .btn{padding:12px 24px;font-size:14px}
+.bg{display:none;background:none;border:1px solid currentColor;border-radius:99px;padding:10px 18px;cursor:pointer;font:500 14px var(--in)}
+.menu{position:fixed;inset:0;z-index:70;background:var(--iv);color:var(--ink);display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 8vw;clip-path:inset(0 0 100% 0);transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
+.menu.o{clip-path:inset(0)}.menu a{font:700 clamp(38px,10vw,68px)/1.15 var(--mn);letter-spacing:-.03em}
+@media(max-width:860px){.nl,.nav-r .btn{display:none}.bg{display:block}}
+.hero{height:100vh;height:100svh;min-height:600px;overflow:hidden;background:var(--es);color:var(--iv)}
+.sl{position:absolute;inset:0;overflow:hidden;clip-path:circle(0% at 78% 68%)}
+.si{position:absolute;inset:0;background-size:cover;background-position:center;transform-origin:70% 60%}
+.hero::after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(180deg,rgba(78,56,12,.5) 0%,rgba(78,56,12,.08) 38%,rgba(78,56,12,.72) 100%);pointer-events:none}
+.hc{position:absolute;z-index:4;left:5vw;right:5vw;bottom:clamp(120px,22vh,220px);max-width:1100px}
+.hero h1{font-size:clamp(46px,8.6vw,136px)}
+.hero p:not(.lab){max-width:480px;margin:26px 0 34px;font-size:18px;line-height:1.6;opacity:.92}
+.hc .btn+.btn{margin-left:10px}
+.hbar{position:absolute;z-index:4;left:5vw;right:5vw;bottom:calc(30px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.bars{display:flex;gap:10px;width:min(300px,50vw)}.bars b{flex:1;height:2px;background:rgba(250,247,242,.3);position:relative;overflow:hidden}.bars i{position:absolute;inset:0;background:var(--gl);transform-origin:left;transform:scaleX(0)}
+.find{display:flex;gap:10px;align-items:center;padding:8px 8px 8px 24px;border-radius:99px;background:rgba(250,247,242,.14);backdrop-filter:blur(16px);border:1px solid rgba(250,247,242,.28);width:min(430px,100%)}
+.find select{background:none;border:0;flex:1;font:500 15px var(--in);outline:0;min-width:0;color:var(--iv)}.find option{color:#111}
+.find .btn{padding:13px 24px;font-size:14px}
+.mq{overflow:hidden;white-space:nowrap;padding:34px 0}
+.mt{display:inline-flex;align-items:center;font:700 clamp(54px,9vw,140px)/1 var(--mn);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.2px var(--g)}
+.mt b{display:inline-block;width:.16em;height:.16em;background:var(--grad);transform:rotate(45deg);margin:0 .5em}
+@keyframes mq{to{transform:translateX(-50%)}}
+.two{display:grid;grid-template-columns:1fr 1.7fr;gap:6vw}
+.stk{position:sticky;top:18vh;align-self:start}
+.big{font:600 clamp(26px,3.3vw,50px)/1.22 var(--mn);letter-spacing:-.025em}.big span{opacity:.5}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:34px;margin:9vh 0}
+.three div{border-top:1px solid var(--g);padding-top:20px}.three h3{font-size:26px;margin-bottom:12px}.three p{font-size:15px;opacity:.78}
+.rv{position:relative;overflow:hidden;border-radius:14px;background:var(--sd)}
+.im{position:absolute;inset:-10% 0;background-size:cover;background-position:center}
+.pair{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:end}.pair .rv:first-child{height:min(60vh,560px)}.pair .rv:last-child{height:min(42vh,400px)}
+.ac{display:flex;gap:12px;height:min(80vh,740px);margin-top:9vh}
+.pn{position:relative;flex:1 1 0;min-width:0;border-radius:16px;overflow:hidden;cursor:pointer;color:var(--iv);transition:flex 1s cubic-bezier(.7,0,.2,1)}
+.pn.o{flex:5}
+.pn .im{inset:0;transform:scale(1.18);transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}.pn.o .im{transform:scale(1)}
+.pn::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(78,56,12,.15),rgba(78,56,12,.82))}
+.vn{position:absolute;left:50%;bottom:34px;z-index:2;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);font:600 clamp(26px,2.6vw,40px) var(--mn);letter-spacing:-.02em;white-space:nowrap;transition:opacity .4s}
+.pn.o .vn{opacity:0}
+.pb{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:clamp(24px,3vw,48px);opacity:0;transform:translateY(30px);transition:opacity .4s,transform .7s;pointer-events:none}
+.pn.o .pb{opacity:1;transform:none;pointer-events:auto;transition-delay:.45s}
+.pb h3{font:700 clamp(40px,5vw,80px)/1 var(--mn);letter-spacing:-.035em}.ti{font:600 20px var(--mn);margin:14px 0 8px;color:var(--ch)}.pb p:not(.ti){max-width:480px;opacity:.92}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px}.chips span,.bd{font:500 13px var(--in);padding:7px 14px;border-radius:99px;border:1px solid rgba(250,247,242,.4);background:rgba(78,56,12,.35);backdrop-filter:blur(6px)}
+.bd{display:inline-block;margin-bottom:14px;background:var(--grad);color:#1b1306;border:0;font-weight:600}
+.stats{margin-top:12vh;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:36px 30px}
+.stat{position:relative;padding-top:22px;--l:0}.stat::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:rgba(236,222,187,.5);transform-origin:left;transform:scaleX(var(--l))}.stat b{display:block;font:700 clamp(52px,6.8vw,100px)/1 var(--mn);letter-spacing:-.04em;color:var(--ch);font-variant-numeric:tabular-nums}.stat span{display:block;margin-top:10px;font-size:15px;opacity:.82}
+.way{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:44px;margin-top:9vh}
+.way svg{width:68px;height:68px;fill:none;stroke:var(--g);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.way path{stroke-dasharray:1;stroke-dashoffset:1}.way h3{font-size:28px;margin:24px 0 12px}.way p{font-size:15px;opacity:.78}
+.ex{padding:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.exh{padding:11vh 5vw 4vh}
+.trk{display:flex;gap:22px;padding:0 5vw 8vh;width:max-content}
+.xc{width:min(78vw,440px);height:min(58vh,520px);border-radius:16px;position:relative;overflow:hidden;padding:28px;display:flex;flex-direction:column;justify-content:flex-end;color:var(--iv)}
+.xc .im{inset:0 -18%}
+.xc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(78,56,12,.85))}
+.xc>*:not(.im){position:relative;z-index:2}
+.xc h3{font-size:clamp(30px,3.2vw,44px);margin-bottom:10px}.xc p{font-size:15px;opacity:.88}
+.gal{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:9vh}
+.tl{grid-column:span var(--s);height:var(--h)}
+.tl .im{transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}.tl:hover .im{transform:scale(1.06)}
+.tl span{position:absolute;left:20px;bottom:16px;font:500 13px var(--in);color:var(--iv);z-index:2}
+.tl::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(78,56,12,.6));z-index:1}
+.mapw{display:grid;grid-template-columns:1fr 1.7fr;gap:5vw;margin-top:9vh;align-items:center}
+.dist{list-style:none}.dist li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}.dist span{opacity:.65;font-variant-numeric:tabular-nums}
+.mapw svg{width:100%;height:auto}
+.river{fill:none;stroke:var(--g);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.pin{transform-box:fill-box;transform-origin:center}.pin text{font:500 16px var(--in);fill:var(--ink)}
+.jg{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:26px;margin-top:9vh}
+.jc{display:block;transition:transform .7s cubic-bezier(.2,.8,.2,1)}.jc:hover{transform:translateY(-8px)}
+.jc .rv{aspect-ratio:16/11}.jc .im{transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}.jc:hover .im{transform:scale(1.07)}
+.jb{padding:22px 4px}.jb small{font:500 13px var(--in);opacity:.6}.jb h3{font-size:26px;margin:10px 0}.jb p{font-size:15px;opacity:.75}
+.fq{border-bottom:1px solid var(--line)}
+.fq button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;background:none;border:0;padding:28px 0;font:600 clamp(20px,2.4vw,30px)/1.2 var(--mn);letter-spacing:-.02em;text-align:left;cursor:pointer}
+.fq i{font-style:normal;font-size:30px;font-weight:500;color:var(--gd);transition:transform .5s}.fq.o i{transform:rotate(45deg)}
+.fa{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.2,.8,.2,1)}.fa>div{overflow:hidden}.fa p{max-width:640px;padding-bottom:28px;opacity:.8}.fq.o .fa{grid-template-rows:1fr}
+.band{height:100vh;min-height:560px;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;color:var(--iv);padding:0 5vw}
+.band .im{inset:-12% 0}
+.band::after{content:"";position:absolute;inset:0;background:rgba(78,56,12,.52)}
+.band>div:last-child{position:relative;z-index:2}
+.band h2{margin:0 auto 22px;max-width:900px}.band p:not(.lab){max-width:440px;margin:0 auto 38px;opacity:.9}
+.cg{display:grid;grid-template-columns:1fr 1.2fr;gap:7vw}
+.ct h3{font-size:24px;margin:30px 0 8px}.ct h3:first-child{margin-top:0}.ct p,.ct a{display:block;opacity:.8}
+.fm input,.fm select,.fm textarea{width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:16px 0;margin-bottom:16px;font:400 16px var(--in);outline:0;border-radius:0}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.fm input:focus,.fm select:focus,.fm textarea:focus{border-color:var(--g)}
+.fm .btn{margin-top:14px}
+.ok{display:none;font:700 clamp(30px,4vw,54px)/1.1 var(--mn);letter-spacing:-.03em}
+footer{padding:12vh 5vw calc(40px + env(safe-area-inset-bottom,0px));overflow:hidden}
+.fl{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:9vh}
+.fl img{width:min(60vw,260px);filter:brightness(1.2) saturate(.95) drop-shadow(0 4px 18px rgba(0,0,0,.18))}
+.fl p{max-width:340px;font:600 clamp(24px,3vw,38px)/1.15 var(--mn);letter-spacing:-.025em}
+.fc{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;font-size:14px;opacity:.85;line-height:1.8;border-top:1px solid rgba(214,189,122,.3);padding-top:30px}
+@media(max-width:860px){.two,.mapw,.cg{grid-template-columns:1fr}.stk{position:static;margin-bottom:30px}.pair{grid-template-columns:1fr}.pair .rv:first-child,.pair .rv:last-child{height:60vw}.tl{grid-column:span 12;height:64vw}.ac{flex-direction:column;height:auto}.pn{flex:none;height:96px;transition:height .9s cubic-bezier(.7,0,.2,1)}.pn.o{height:620px}.vn{writing-mode:horizontal-tb;transform:none;left:24px;top:30px;bottom:auto}.ex{overflow-x:auto}}
+.note{margin-top:34px;font-size:13px;opacity:.7}
+.page{display:none}
+.pt{position:fixed;inset:0;z-index:99;background:var(--grad);display:none;transform:translateY(100%);pointer-events:none}
+.nl a.on{opacity:1;box-shadow:0 1px 0 currentColor}
+.ph{height:68vh;min-height:460px;position:relative;overflow:hidden;color:var(--iv);display:flex;align-items:flex-end;padding:0 5vw 9vh;background:var(--es)}
+.ph .im{inset:-12% 0}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(78,56,12,.45),rgba(78,56,12,.1) 40%,rgba(78,56,12,.72))}
+.ph>div:last-child{position:relative;z-index:2;max-width:1000px}
+.ph h1{font-size:clamp(44px,7.6vw,118px)}.ph p:not(.lab){max-width:520px;margin-top:22px;opacity:.92}
+.xg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:9vh}.xg .xc{width:auto;height:min(52vh,460px)}.xg .xc .im{inset:0}
+.st{display:grid;grid-template-columns:1.1fr 1fr;gap:6vw;align-items:center;padding:clamp(50px,9vh,110px) 0;border-bottom:1px solid var(--line)}
+.st:last-child{border-bottom:0}.st:nth-child(even) .st-i{order:2}
+.st-i{height:min(78vh,740px)}
+.st h2{font-size:clamp(40px,5.4vw,84px)}
+.ti2{font:600 20px var(--mn);color:var(--gd);margin:18px 0 12px}
+.dl{margin:28px 0}.dl div{display:flex;justify-content:space-between;gap:24px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}.dl dt{opacity:.6;flex:none}.dl dd{text-align:right;font-weight:500}.dl a{text-decoration:underline;text-underline-offset:3px}
+.bt{display:flex;gap:12px;flex-wrap:wrap}
+.xl>div{display:grid;grid-template-columns:1.1fr 1fr 1.2fr;gap:24px;align-items:baseline;padding:34px 0;border-bottom:1px solid var(--line);transition:padding .6s cubic-bezier(.2,.8,.2,1)}
+.xl>div:hover{padding-left:20px}.xl h3{font:700 clamp(26px,3.4vw,48px)/1.05 var(--mn);letter-spacing:-.03em}.xl span{font-size:14px;opacity:.65}.xl p{opacity:.8}
+.fl2{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6vh}
+.fl2 button{background:none;border:1px solid var(--line);border-radius:99px;padding:11px 24px;font:600 14px var(--in);cursor:pointer;transition:background .4s,color .4s,border-color .4s}
+.fl2 button.on{background:var(--grad);border-color:transparent;color:#1b1306}
+.gal2{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.gt{grid-column:span var(--s);height:var(--h);cursor:pointer}
+.gt .im{transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}.gt:hover .im{transform:scale(1.06)}
+.gt span{position:absolute;left:20px;bottom:16px;font:500 13px var(--in);color:var(--iv);z-index:2}
+.gt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(78,56,12,.6));z-index:1}
+.lb{position:fixed;inset:0;z-index:98;display:none;background:var(--es);color:var(--iv)}
+.lbi{position:absolute;inset:6vh 6vw 10vh;background-size:contain;background-position:center;background-repeat:no-repeat}
+.lb p{position:absolute;left:6vw;bottom:3.5vh;font:600 16px var(--mn)}
+.lbx{position:absolute;top:calc(22px + env(safe-area-inset-top,0px));right:5vw;background:none;border:1px solid currentColor;border-radius:99px;color:inherit;padding:10px 20px;font:500 14px var(--in);cursor:pointer}
+.lbn{position:absolute;top:50%;width:54px;height:54px;border-radius:50%;border:1px solid currentColor;background:none;color:inherit;font-size:26px;cursor:pointer;transform:translateY(-50%)}.lp1{left:2vw}.lp2{right:2vw}
+@media(max-width:860px){.st,.xl>div{grid-template-columns:1fr}.st:nth-child(even) .st-i{order:0}.st-i{height:70vw}.gt{grid-column:span 12;height:64vw}.ph{height:60vh}}
+#sls{position:absolute;inset:0}
+.dust{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.cue{position:absolute;z-index:4;right:5vw;top:46%;writing-mode:vertical-rl;font:600 12px var(--in);letter-spacing:.18em;text-transform:uppercase;display:flex;align-items:center;gap:14px;opacity:.9}
+.cue i{display:block;width:1px;height:72px;background:linear-gradient(var(--ch),transparent);animation:drip 2.4s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}55%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.xp{position:absolute;left:5vw;right:5vw;bottom:calc(28px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:18px;font:600 14px var(--in);font-variant-numeric:tabular-nums;color:var(--ch);z-index:5}
+.xp .bar{flex:1;height:1px;background:rgba(236,222,187,.3);position:relative}.xp .bar i{position:absolute;inset:0;background:var(--ch);transform-origin:left;transform:scaleX(0)}
+.day{padding:0;height:100vh;height:100svh;overflow:hidden;color:var(--iv);background:var(--es)}
+.dy-b{position:absolute;inset:0;z-index:0}.dy-i{position:absolute;inset:0;background-size:cover;background-position:center}
+.day::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(78,56,12,.42),rgba(78,56,12,.12) 40%,rgba(78,56,12,.78))}
+.dy-l{position:absolute;z-index:3;left:5vw;top:calc(110px + env(safe-area-inset-top,0px));margin:0;color:var(--ch)!important}
+.dy-c{position:absolute;z-index:3;inset:0;padding:0 5vw 15vh;display:flex;align-items:flex-end}
+.dy-t{position:relative;width:min(900px,100%);height:min(48vh,440px)}
+.dy-s{position:absolute;left:0;bottom:0;width:100%}
+.dy-s h2{font-size:clamp(42px,6.6vw,104px)}.dy-s p:not(.tm){max-width:460px;margin-top:20px;opacity:.92}
+.dy-s .tm{font:600 13px var(--in);letter-spacing:.18em;text-transform:uppercase;color:var(--ch);margin-bottom:18px}
+.zm{padding:0;height:100vh;height:100svh;position:relative;overflow:hidden;background:var(--iv)}
+.zm-i{position:absolute;inset:0;background-size:cover;background-position:center;clip-path:inset(26% 30% 26% 30% round 24px)}
+.zm-o{position:absolute;inset:0;background:rgba(78,56,12,.4);opacity:0}
+.zm-t{position:absolute;inset:0;z-index:3;display:grid;place-items:center;text-align:center;color:var(--iv);padding:0 6vw}
+.zm-t h2{max-width:1000px;margin:0 auto}
+.rows{padding:12vh 0;overflow:hidden}
+.rw{display:flex;align-items:center;white-space:nowrap;width:max-content;font:700 clamp(60px,10vw,160px)/1.1 var(--mn);letter-spacing:-.04em}
+.rw.o{color:transparent;-webkit-text-stroke:1.2px var(--g)}
+.rw b{display:inline-block;width:.15em;height:.15em;background:var(--grad);transform:rotate(45deg);margin:0 .55em}
+.dots{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:60;display:none;flex-direction:column;gap:12px;align-items:flex-end}
+.dots button{display:flex;align-items:center;gap:10px;background:none;border:0;cursor:pointer;padding:4px}
+.dots span{font:500 12px var(--in);opacity:0;transform:translateX(8px);transition:opacity .4s,transform .4s;white-space:nowrap;background:var(--iv);padding:5px 12px;border-radius:99px;color:var(--ink);box-shadow:0 6px 20px rgba(78,56,12,.18)}
+.dots button:hover span,.dots button:focus-visible span{opacity:1;transform:none}
+.dots i{width:9px;height:9px;border-radius:50%;border:1px solid var(--g);background:var(--iv);transition:transform .4s,background .4s}
+.dots button.on i{background:var(--g);transform:scale(1.55)}
+@media(max-width:860px){.dots{display:none!important}.xp{display:none}.cue{display:none}.dy-l{top:96px}}
+.ex{height:100vh;height:100svh;min-height:600px}
+.trk{align-items:center;height:100%;padding:0 5vw;gap:26px}
+.xi0{flex:none;width:min(48vw,620px);padding-right:4vw}
+.xi0 h2{font-size:clamp(38px,5vw,76px)}
+.xi0 p:not(.lab){margin-top:22px;max-width:380px;opacity:.9}
+.hint{display:inline-flex;align-items:center;gap:12px;margin-top:34px;font:600 13px var(--in);letter-spacing:.14em;text-transform:uppercase;color:var(--ch)}
+.hint i{display:block;width:56px;height:1px;background:var(--ch);transform-origin:left;animation:hint 2s ease-in-out infinite}
+@keyframes hint{0%,100%{transform:scaleX(.3)}50%{transform:scaleX(1)}}
+.xc{width:min(70vw,400px);height:min(60vh,540px);flex:none}
+.xc.lo{margin-top:9vh}
+.xc .ch{position:absolute;top:22px;left:22px;z-index:3;font:600 12px var(--in);letter-spacing:.14em;text-transform:uppercase;padding:7px 14px;border-radius:99px;background:rgba(78,56,12,.42);backdrop-filter:blur(8px);color:var(--iv)}
+.xend{flex:none;width:min(54vw,520px);padding:0 4vw}
+.xend h3{font:700 clamp(32px,3.6vw,52px)/1.08 var(--mn);letter-spacing:-.03em;margin-bottom:26px}
+@media(max-width:860px){.ex{height:auto;min-height:0}.trk{height:auto;padding:12vh 5vw}.xc{height:58vh}.xc.lo{margin-top:0}.xi0{width:80vw}.xend{width:70vw}}
+</style>
+</head>
+<body>
+<div class="ld" id="ld"><div class="lp t"></div><div class="lp b"></div><img class="lgi" src="assets/logo.png" alt="Defoy"><i class="lln"></i></div>
+<div class="pt" id="pt"></div>
+<div class="pr" id="pr"></div>
+<nav id="nav">
+  <a class="lg" href="#home" aria-label="Defoy home"><img class="logo-img" src="assets/logo.png" alt="Defoy Hotels &amp; Resorts"></a>
+  <div class="nl"><a href="#stays">Our Stays</a><a href="#about">About</a><a href="#experiences">Experiences</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div>
+  <div class="nav-r"><a class="btn" href="#contact">Plan Your Stay</a><button class="bg" id="bg" type="button" aria-expanded="false">Menu</button></div>
+</nav>
+<div class="menu" id="menu"><a href="#home">Home</a><a href="#stays">Our Stays</a><a href="#about">About</a><a href="#experiences">Experiences</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div>
+<nav class="dots" id="dots" aria-label="Sections"></nav>
+<div class="lb" id="lb"><div class="lbi" id="lbi"></div><p id="lbc"></p><button class="lbx" id="lbx" type="button">Close</button><button class="lbn lp1" id="lbp" type="button" aria-label="Previous">‹</button><button class="lbn lp2" id="lbn" type="button" aria-label="Next">›</button></div>
+
+<main class="page" data-page="home">
+<header class="hero dk">
+  <div id="sls"></div><canvas class="dust" id="dust" aria-hidden="true"></canvas><div class="cue"><i></i>Scroll</div>
+  <div class="hc">
+    <p class="lab f">Pahalgam / Kashmir</p>
+    <h1 data-split>Life, slowed by the valley.</h1>
+    <p class="f">Defoy Hotels &amp; Resorts runs small stays in Kashmir: a riverside resort and mountain hotels, each with its own character.</p>
+    <div class="f"><a class="btn" href="#stays">Explore Our Stays</a><a class="btn gh" href="#about">Our Story</a></div>
+  </div>
+  <div class="hbar f">
+    <div class="bars" id="bars"><b><i></i></b><b><i></i></b><b><i></i></b></div>
+    <div class="find"><select id="sel" aria-label="Choose a stay"><option value="https://jaderiverresort.defoy.in/">Jade River Resort</option><option value="https://twintowers.defoy.in/">Twin Towers</option><option value="https://stillseason.defoy.in/">Still Season</option><option value="#amber">Amber Resort</option></select><button class="btn" id="go" type="button">Visit Stay</button></div>
+  </div>
+</header>
+<div class="mq iv" aria-hidden="true"><div class="sk"><div class="mt" data-mt></div></div></div>
+<section class="iv" data-dot="About">
+  <div class="two">
+    <div class="stk"><p class="lab">01 / About Defoy</p><h2 data-split>Small stays, big valley.</h2><a class="btn" href="#about" style="margin-top:34px">Our Story</a></div>
+    <div>
+      <p class="big">Defoy is a family of small stays in Pahalgam, Kashmir. We build close to the river and the pine, keep our rooms few and our service personal, and let the valley do the rest.</p>
+      <div class="three">
+        <div><h3>Who we are</h3><p>Defoy Hotels &amp; Resorts, operated by Defoy Innovation Solutions Pvt Ltd.</p></div>
+        <div><h3>What we run</h3><p>Four stays, each with its own character: Jade River, Twin Towers, Still Season and Amber Resort.</p></div>
+        <div><h3>Where we are</h3><p>Our first properties are in the Lidder valley of Jammu &amp; Kashmir, between 2,130 and 2,200 metres. It is where the collection began.</p></div>
+      </div>
+      <div class="pair"><div class="rv"><div class="im" data-img="valley-sunset"></div></div><div class="rv"><div class="im" data-img="still-lawn"></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="dk" data-dot="Our Stays">
+  <p class="lab">02 / Our Stays</p>
+  <h2 data-split>Four places, one way of welcoming.</h2>
+  <div class="ac" id="ac"></div>
+  <div data-slot="stats"></div>
+  <a class="btn" href="#stays" style="margin-top:8vh;background:var(--iv)">View All Stays</a>
+</section>
+<section class="day dk" data-dot="A Day In The Valley">
+  <div class="dy-b"><div class="dy-i" data-img="hero-snow"></div><div class="dy-i" data-img="jade-balcony"></div><div class="dy-i" data-img="hero-fire"></div><div class="dy-i" data-img="twin-bonfire"></div></div>
+  <p class="lab dy-l">03 / A Day In The Valley</p>
+  <div class="dy-c"><div class="dy-t">
+    <div class="dy-s"><p class="tm">First light</p><h2>The valley wakes slowly.</h2><p>Mist lifts off the Lidder and the day begins with nothing on the schedule.</p></div>
+    <div class="dy-s"><p class="tm">Midday</p><h2>Walk until the path ends.</h2><p>River walks, Aru and Betaab by road, and long lunches with a view.</p></div>
+    <div class="dy-s"><p class="tm">Golden hour</p><h2>The light does the decorating.</h2><p>Photographers wander out and the lawns turn gold.</p></div>
+    <div class="dy-s"><p class="tm">Night</p><h2>Fire, water and a lot of stars.</h2><p>Bonfires, long dinners and the sound of the river.</p></div>
+  </div></div>
+  <div class="xp dyp"><b class="dyc">First light</b><div class="bar"><i></i></div><span>Night</span></div>
+</section>
+<section class="iv" data-dot="The Defoy Way"><p class="lab">04 / The Defoy Way</p><h2 data-split>Slow, small and close to home.</h2><div data-slot="way"></div></section>
+<section class="zm"><div class="zm-i" data-img="jade-window"></div><div class="zm-o"></div><div class="zm-t"><h2 data-split>Every stay is built to face the valley.</h2></div></section>
+<section class="ex dk" data-dot="Experiences">
+  <div class="trk" id="trkh"></div>
+</section>
+<section class="rows sd" aria-hidden="true"><div class="rw r1">Slow down<b></b>Breathe in<b></b>Listen to the river<b></b>Slow down<b></b>Breathe in<b></b>Listen to the river</div><div class="rw o r2">Slow down<b></b>Breathe in<b></b>Listen to the river<b></b>Slow down<b></b>Breathe in<b></b>Listen to the river</div></section>
+<section class="iv" data-dot="Gallery">
+  <p class="lab">06 / Gallery</p><h2 data-split>Frames the valley already made.</h2>
+  <div class="gal" id="galh"></div>
+  <a class="btn" href="#gallery" style="margin-top:7vh">Open The Gallery</a>
+</section>
+<section class="sd" data-dot="Pahalgam"><p class="lab">07 / Pahalgam</p><h2 data-split>The road ends. The river keeps going.</h2><div data-slot="map"></div></section>
+<section class="iv" data-dot="Journal"><p class="lab">08 / Journal</p><h2 data-split>Notes from the slow side.</h2><div class="jg" id="jg"></div></section>
+<section class="sd"><p class="lab">09 / Good to Know</p><h2 data-split>Questions, answered.</h2><div data-slot="faq"></div></section>
+<div data-band="hero-pool"></div>
+<section class="iv" data-dot="Contact"><p class="lab">10 / Contact</p><div data-slot="contact"></div></section>
+</main>
+
+<main class="page" data-page="stays">
+<header class="ph dk"><div class="im" data-img="jade-exterior"></div><div><p class="lab f">Our Stays</p><h1 data-split>Four stays, one valley.</h1><p class="f">Each Defoy stay has its own character, its own team and a direct line to the people who run it.</p></div></header>
+<section class="iv" style="padding-top:4vh;padding-bottom:6vh"><div id="stl"></div></section>
+<section class="sd"><p class="lab">The valley</p><h2 data-split>The road ends. The river keeps going.</h2><div data-slot="map"></div></section>
+<div data-band="twin-lawn"></div>
+</main>
+
+<main class="page" data-page="about">
+<header class="ph dk"><div class="im" data-img="valley-sunset"></div><div><p class="lab f">About Defoy</p><h1 data-split>Small stays, big valley.</h1><p class="f">Defoy Hotels &amp; Resorts is a family of stays in the Lidder valley, Kashmir, run with care and close to our guests.</p></div></header>
+<section class="iv">
+  <div class="two">
+    <div class="stk"><p class="lab">Our story</p><h2 data-split>Built beside the river, not around a lobby.</h2></div>
+    <div>
+      <p class="big">Pahalgam is not a place you rush. The Lidder has run this valley longer than any of us. We build close to the water and the pine, keep our rooms few and our service personal, and let the valley do the rest.</p>
+      <div class="three">
+        <div><h3>Who we are</h3><p>Defoy Hotels &amp; Resorts, operated by Defoy Innovation Solutions Pvt Ltd.</p></div>
+        <div><h3>What we run</h3><p>Four stays, each with its own character: Jade River, Twin Towers, Still Season and Amber Resort.</p></div>
+        <div><h3>Where we are</h3><p>Our first properties are in the Lidder valley of Jammu &amp; Kashmir, between 2,130 and 2,200 metres. It is where the collection began.</p></div>
+      </div>
+      <div class="pair"><div class="rv"><div class="im" data-img="jade-balcony"></div></div><div class="rv"><div class="im" data-img="hero-snow"></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="sd"><p class="lab">The Defoy way</p><h2 data-split>Slow, small and close to home.</h2><div data-slot="way"></div></section>
+<section class="dk"><p class="lab">In numbers</p><h2 data-split>Small numbers. That is the point.</h2><div data-slot="stats"></div></section>
+<section class="iv"><div class="two"><div class="stk"><p class="lab">Careers</p><h2 data-split>Come and work in the valley.</h2></div><div><p class="big">We are always glad to hear from people who care about hospitality, good food and quiet, thoughtful service.</p><a class="btn" href="mailto:info@defoy.in?subject=Careers" style="margin-top:36px">Write To Us</a></div></div></section>
+<div data-band="hero-pool"></div>
+</main>
+
+<main class="page" data-page="experiences">
+<header class="ph dk"><div class="im" data-img="twin-bonfire"></div><div><p class="lab f">Experiences</p><h1 data-split>Nothing is scheduled.</h1><p class="f">A fire is lit at dusk, a path follows the river, and the valley does the rest.</p></div></header>
+<section class="ex dk"><div class="trk" id="trk"></div></section>
+<section class="iv"><p class="lab">In detail</p><h2 data-split>What a day can hold.</h2><div class="xl" id="xl"></div></section>
+<div data-band="valley-sunset"></div>
+</main>
+
+<main class="page" data-page="gallery">
+<header class="ph dk"><div class="im" data-img="jade-balcony"></div><div><p class="lab f">Gallery</p><h1 data-split>Frames the valley already made.</h1><p class="f">A few frames from our stays and the valley around them.</p></div></header>
+<section class="iv">
+  <div class="fl2" id="fl2"><button class="on" data-f="All" type="button">All</button><button data-f="Landscapes" type="button">Landscapes</button><button data-f="Evenings" type="button">Evenings</button></div>
+  <div class="gal2" id="gal2"></div>
+</section>
+<div data-band="hero-pool"></div>
+</main>
+
+<main class="page" data-page="contact">
+<header class="ph dk"><div class="im" data-img="hero-pool"></div><div><p class="lab f">Contact</p><h1 data-split>Come slow down.</h1><p class="f">Tell us what you are planning and we will point you to the right stay.</p></div></header>
+<section class="iv"><div data-slot="contact"></div></section>
+<section class="sd"><p class="lab">Good to know</p><h2 data-split>Questions, answered.</h2><div data-slot="faq"></div></section>
+</main>
+
+<footer class="dk">
+  <div class="fl"><img class="logo-img" src="assets/logo.png" alt="Defoy Hotels &amp; Resorts"><p>Life, slowed by the valley.</p></div>
+  <div class="fc"><span>© 2026 Defoy Hotels &amp; Resorts<br>Operated by Defoy Innovation Solutions Pvt Ltd</span><span><a href="#stays">Our Stays</a> · <a href="#about">About</a><br><a href="#experiences">Experiences</a> · <a href="#gallery">Gallery</a> · <a href="#contact">Contact</a></span><span>Pahalgam, Jammu &amp; Kashmir<br>Privacy · Terms</span></div>
+</footer>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script>
+/* Photography from the Defoy stays: Jade River Resort, Twin Towers and Still Season. */
+const IMG={
+ "hero-fire": "assets/img/hero-fire.webp",
+ "hero-snow": "assets/img/hero-snow.webp",
+ "hero-pool": "assets/img/hero-pool.webp",
+ "valley-sunset": "assets/img/valley-sunset.webp",
+ "jade-exterior": "assets/img/jade-exterior.webp",
+ "jade-winter": "assets/img/jade-winter.webp",
+ "jade-lounge": "assets/img/jade-lounge.webp",
+ "jade-room": "assets/img/jade-room.webp",
+ "jade-balcony": "assets/img/jade-balcony.webp",
+ "jade-firepit": "assets/img/jade-firepit.webp",
+ "jade-family": "assets/img/jade-family.webp",
+ "jade-window": "assets/img/jade-window.webp",
+ "twin-exterior": "assets/img/twin-exterior.webp",
+ "twin-lawn": "assets/img/twin-lawn.webp",
+ "twin-winter": "assets/img/twin-winter.webp",
+ "twin-bonfire": "assets/img/twin-bonfire.webp",
+ "twin-restaurant": "assets/img/twin-restaurant.webp",
+ "twin-room": "assets/img/twin-room.webp",
+ "twin-balcony": "assets/img/twin-balcony.webp",
+ "still-exterior": "assets/img/still-exterior.webp",
+ "still-lawn": "assets/img/still-lawn.webp",
+ "still-dining": "assets/img/still-dining.webp",
+ "still-balcony": "assets/img/still-balcony.webp",
+ "still-suite": "assets/img/still-suite.webp",
+ "still-lobby": "assets/img/still-lobby.webp",
+ "still-lounge": "assets/img/still-lounge.webp",
+ "still-facade": "assets/img/still-facade.webp",
+ "still-pool-dusk": "assets/img/still-pool-dusk.webp",
+ "logo": "assets/logo.png",
+ "fav": "assets/favicon.png"
+};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+gsap.registerPlugin(ScrollTrigger);
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PAGES=['home','stays','about','experiences','gallery','contact'];
+const TITLE={home:'Defoy Hotels & Resorts — Stays in Pahalgam, Kashmir',stays:'Our Stays — Defoy Hotels & Resorts',about:'About — Defoy Hotels & Resorts',experiences:'Experiences — Defoy Hotels & Resorts',gallery:'Gallery — Defoy Hotels & Resorts',contact:'Contact — Defoy Hotels & Resorts'};
+const A=(h,t)=>'<a href="'+h+'">'+t+'</a>';
+const SD=[
+{n:'Jade River',i:'jade-winter',int:'Jade River Resort',t:'Life, slowed by the river.',d:'Thirteen rooms on the banks of the Lidder, with wooden walls, amber light and pine behind. Every room opens toward water or pine.',m:['Pahalgam','13 rooms','Riverside','Direct booking only'],u:'https://jaderiverresort.defoy.in/',rows:[['Location','Pahalgam, 192125'],['Rooms','13: balcony rooms, suites and duplex family rooms'],['Coordinates','33.8828° N · 75.2715° E'],['Check-in / out','2:00 PM / 12:00 noon'],['Booking','Direct only, 50% advance'],['Phone',A('tel:+919541898820','+91 9541898820')],['Email',A('mailto:jaderiverresort@defoy.in','jaderiverresort@defoy.in')]]},
+{n:'Twin Towers',i:'twin-exterior',int:'Twin Towers',t:'A quieter kind of escape.',d:'Twenty-five rooms in two wings on the road to Pahalgam: warm timber, a lawn that does the welcoming, and the valley outside.',m:['Dehwathu, Pahalgam','25 rooms','2,200 m','Aura restaurant'],u:'https://twintowers.defoy.in/',rows:[['Location','Dehwathu, Pahalgam 192401'],['Rooms','25: 22 premium rooms with balcony, 3 attic rooms'],['Altitude','2,200 m'],['Coordinates','33.9231° N · 75.2731° E'],['Check-in / out','2:00 PM / 12:00 noon'],['Dining','Breakfast 7:30–10:00, lunch 12:30–3:00, dinner 7:00–10:00'],['Phone',A('tel:+919541898817','+91 9541898817')],['Email',A('mailto:twintowers@defoy.in','twintowers@defoy.in')]]},
+{n:'Still Season',i:'still-exterior',int:'Still Season',t:'Pause. Reconnect.',d:'A calm hotel for slowing down, with premium balcony rooms, an executive suite and Aura dining, surrounded by the quiet of the mountains.',m:['Laddi, Pahalgam','Balcony rooms','Restaurant & cafe','Library bar'],u:'https://stillseason.defoy.in/',rows:[['Location','Laddi, Pahalgam 192401'],['Rooms','Premium rooms with balcony and an executive suite'],['Dining','Aura Restaurant and Cafe, Library Bar'],['Phone',A('tel:+919541898817','+91 9541898817')],['Email',A('mailto:stillseason@defoy.in','stillseason@defoy.in')]]},
+{n:'Amber Resort',i:'valley-sunset',int:'Amber Resort',t:'Another way to slow down.',d:'A Defoy stay with a character of its own, opening soon in the valley. Talk to us and we will help you plan your visit.',m:['Defoy Hotels & Resorts','Opening soon'],rows:[['Booking','Enquire through Defoy'],['Email',A('mailto:info@defoy.in?subject=Amber%20Resort','info@defoy.in')]]}];
+const EXD=[['Bonfire evenings','Every clear evening · Riverside','Fire, water and a sky with too many stars.','twin-bonfire'],['River walks','Dawn to dusk · Self-guided','No guide, no schedule, no destination.','jade-window'],['Valley sightseeing','Half and full day · By road','Aru, Betaab and Chandanwari, by road.','hero-snow'],['Dining at Aura','Breakfast, lunch and dinner · Twin Towers and Still Season','Local produce, a library bar and a kitchen that cooks for the house.','twin-restaurant'],['Photography','Golden hour · Across the property','Every corner is already framed.','jade-balcony'],['Family days','All day · Lawns and duplex rooms','Lawns, duplex rooms and unhurried afternoons.','jade-family']];
+const GL=[['Lawn at Twin Towers','twin-lawn','Landscapes','4/5'],['Balcony at first light','still-balcony','Landscapes','1/1'],['Jade River at dusk','jade-winter','Evenings','4/5'],['Fire pit evening','jade-firepit','Evenings','1/1'],['Aura dining room','twin-restaurant','Evenings','5/4'],['Pines from the balcony','still-lawn','Landscapes','4/5'],['Golden hour on the ridge','valley-sunset','Landscapes','5/4'],['Snow on the Lidder','hero-snow','Landscapes','4/5'],['Evening by the fire','hero-fire','Landscapes','1/1'],['Still Season in snow','still-facade','Evenings','4/5'],['First light over the valley','jade-balcony','Landscapes','5/4'],['Evening by the pool','still-pool-dusk','Evenings','1/1']];
+const JR=[['Family Resorts in Pahalgam: A Guide to the Perfect Family Stay','5 Dec 2026','Compare stays, nearby sights and how to plan a comfortable family holiday in Kashmir.','family-resorts-in-pahalgam','jade-family'],['Luxury Resorts in Pahalgam: Find Your Perfect Stay','3 Dec 2026','Riverside stays, scenic locations and tips for choosing the right Kashmir holiday stay.','luxury-resorts-in-pahalgam','jade-lounge'],['Betaab Valley Pahalgam: Complete Travel Guide','1 Dec 2026','Travel tips, timings and nearby places for a visit to Betaab Valley.','betaab-valley-pahalgam','valley-sunset']];
+const FQ=[['How do I book a stay?','Each stay takes direct bookings through its own website, phone and WhatsApp, with no booking engines in between. For help choosing, send us an enquiry and we will point you to the right one.'],['What are check-in and check-out times?','At Jade River and Twin Towers, check-in is 2:00 PM and check-out is 12:00 noon. Still Season may differ, so confirm with the property.'],['Do I pay in advance?','Jade River confirms a booking with a 50% advance. Terms for the other stays are on their own sites.'],['How far is the airport?','Srinagar Airport is about 96 km from Pahalgam, roughly one and a half to two hours by road.'],['Where can I book Amber Resort?','Send us an enquiry through this page and we will help you plan your stay at Amber Resort.']];
+const WY=[['Small by design','Few rooms, quiet corridors and a team that remembers the small things. Our stays feel like a house you have been given the keys to.','M4 52L22 18l10 16 8-10 20 28Z'],['Rooted in the valley','Our first properties sit beside the Lidder, with Aru, Betaab and Baisaran a short drive away. The valley is the reason we are here.','M4 26q9-9 18 0t18 0t18 0M4 42q9-9 18 0t18 0t18 0'],['Personal and direct','Speak to the people who run the property — by phone, WhatsApp or email. No booking engines in between.','M8 12h48v28H28l-12 12V40H8Z'],['Made to slow down','Bonfires, river walks and long dinners. Nothing is scheduled, and nothing here is rushed.','M32 6c8 14 18 20 18 32a18 18 0 0 1-36 0c0-8 8-12 18-32Z']];
+const DS=[['Srinagar Airport','96 km · 1.5 to 2 hr'],['Pahalgam market','10 min'],['Baisaran','20 min'],['Betaab Valley','25 min'],['Aru Valley','35 min'],['Chandanwari','40 min'],['Lidderwat','2 hr']];
+const ST=[[4,'Stays in the family'],[13,'Rooms at Jade River'],[25,'Rooms at Twin Towers'],[96,'Km from Srinagar Airport']];
+
+/* build */
+$$('.logo-img,.lgi').forEach(i=>i.src=IMG.logo);
+const band=i=>'<section class="band dk"><div class="im" data-img="'+i+'"></div><div><p class="lab">Plan your stay</p><h2 data-split>Come slow down.</h2><p>Tell us what you are planning and we will point you to the right stay.</p><a class="btn" href="#contact">Plan Your Stay</a></div></section>';
+$$('[data-band]').forEach(e=>e.outerHTML=band(e.dataset.band));
+const stats='<div class="stats">'+ST.map(s=>'<div class="stat"><b data-n="'+s[0]+'">0</b><span>'+s[1]+'</span></div>').join('')+'</div>';
+const way='<div class="way">'+WY.map(w=>'<div><svg viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="'+w[2]+'"/></svg><h3>'+w[0]+'</h3><p>'+w[1]+'</p></div>').join('')+'</div>';
+const mapH='<div class="mapw"><ul class="dist">'+DS.map(d=>'<li>'+d[0]+'<span>'+d[1]+'</span></li>').join('')+'</ul><svg viewBox="0 0 1000 420" role="img" aria-label="Illustrative map of Defoy stays along the Lidder River"><path class="river" pathLength="1" d="M-20 310C150 270 250 350 420 290S700 200 1020 240"/>'+[['Jade River',250,318,354],['Twin Towers',500,262,236],['Still Season',700,214,248],['Amber Resort',870,228,200]].map(p=>'<g class="pin"><circle cx="'+p[1]+'" cy="'+p[2]+'" r="10" fill="#a98c40" stroke="#faf7f2" stroke-width="3"/><text x="'+p[1]+'" y="'+p[3]+'" text-anchor="middle">'+p[0]+'</text></g>').join('')+'</svg></div><p class="note">Distances are from Jade River.</p>';
+const faqH='<div style="margin-top:9vh;max-width:980px">'+FQ.map(q=>'<div class="fq"><button type="button" aria-expanded="false">'+q[0]+'<i>+</i></button><div class="fa"><div><p>'+q[1]+'</p></div></div></div>').join('')+'</div>';
+const contactH=`<div class="cg"><div class="ct"><h3>Defoy Hotels &amp; Resorts</h3><p>Pahalgam, Jammu &amp; Kashmir</p><a href="mailto:info@defoy.in">info@defoy.in</a><h3>Jade River Resort</h3><p>Pahalgam 192125</p><a href="tel:+919541898820">+91 9541898820</a><a href="mailto:jaderiverresort@defoy.in">jaderiverresort@defoy.in</a><h3>Twin Towers</h3><p>Dehwathu, Pahalgam 192401</p><a href="tel:+919541898817">+91 9541898817</a><a href="mailto:twintowers@defoy.in">twintowers@defoy.in</a><h3>Still Season</h3><p>Laddi, Pahalgam 192401</p><a href="mailto:stillseason@defoy.in">stillseason@defoy.in</a><h3>Amber Resort</h3><a href="mailto:info@defoy.in?subject=Amber%20Resort">info@defoy.in</a></div><div><form class="fm" action="mailto:info@defoy.in" method="post" enctype="text/plain"><label class="sr" for="cf-n">Your name</label><input id="cf-n" name="name" placeholder="Your name" required autocomplete="name"><label class="sr" for="cf-e">Email</label><input id="cf-e" name="email" type="email" placeholder="Email" required autocomplete="email"><label class="sr" for="cf-i">Interested in</label><select id="cf-i" name="interest" class="int" aria-label="Interested in"><option>General enquiry</option><option>Jade River Resort</option><option>Twin Towers</option><option>Still Season</option><option>Amber Resort</option><option>Group or event</option></select><label class="sr" for="cf-d">Travel dates</label><input id="cf-d" name="dates" placeholder="Travel dates (optional)"><label class="sr" for="cf-m">Tell us about your plans</label><textarea id="cf-m" name="message" rows="4" placeholder="Tell us about your plans"></textarea><button class="btn" type="submit">Send Enquiry</button><p class="note fm-note">Prefer email? Write to <a href="mailto:info@defoy.in">info@defoy.in</a>.</p></form><p class="ok" role="status">Thank you. We will write back shortly.</p></div></div>`;
+const SL={stats,way,map:mapH,faq:faqH,contact:contactH};
+$$('[data-slot]').forEach(e=>e.outerHTML=SL[e.dataset.slot]);
+$('#sls').innerHTML=['hero-fire','hero-snow','hero-pool'].map(k=>'<div class="sl"><div class="si" data-img="'+k+'"></div></div>').join('');
+$$('[data-mt]').forEach(e=>e.innerHTML=[0,1].map(()=>['Jade River','Twin Towers','Still Season','Amber Resort'].map(x=>x+'<b></b>').join('')).join(''));
+const enq=p=>'<a class="btn" href="#contact" data-int="'+p.int+'">Enquire About '+p.n+'</a>';
+$('#ac').innerHTML=SD.map((p,i)=>'<article class="pn'+(i?'':' o')+'" tabindex="0"><div class="im" data-img="'+p.i+'"></div><h3 class="vn">'+p.n+'</h3><div class="pb"><h3>'+p.n+'</h3><p class="ti">'+p.t+'</p><p>'+p.d+'</p><div class="chips">'+p.m.map(x=>'<span>'+x+'</span>').join('')+'</div>'+(p.u?'<a class="btn" href="'+p.u+'" target="_blank" rel="noopener">Visit '+p.n+'</a>':enq(p))+'</div></article>').join('');
+$('#stl').innerHTML=SD.map(p=>'<article class="st"><div class="rv st-i"><div class="im" data-img="'+p.i+'"></div></div><div class="up"><p class="lab">'+p.m[0]+'</p><h2>'+p.n+'</h2><p class="ti2">'+p.t+'</p><p>'+p.d+'</p><dl class="dl">'+p.rows.map(r=>'<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>').join('')+'</dl><div class="bt">'+(p.u?'<a class="btn" href="'+p.u+'" target="_blank" rel="noopener">Visit Website</a>':'')+(p.u?'<a class="btn gh" href="#contact" data-int="'+p.int+'">Enquire</a>':enq(p))+'</div></div></article>').join('');
+$$('#trk,#trkh').forEach(k=>{const hm=k.id==='trkh';k.innerHTML='<div class="xi0"><p class="lab">'+(hm?'05 / Experiences':'Six ways')+'</p><h2 data-split>'+(hm?'Nothing is scheduled. Everything is possible.':'Six ways to do nothing very well.')+'</h2><p>Six ways to spend a day in the valley, none of them on a timetable.</p><span class="hint"><i></i>Keep scrolling</span></div>'+EXD.map((e,i)=>'<div class="xc'+(i%2?' lo':'')+'"><div class="im" data-img="'+e[3]+'"></div><span class="ch">'+e[1].split(' · ')[0]+'</span><h3>'+e[0]+'</h3><p>'+e[2]+'</p></div>').join('')+'<div class="xend"><h3>'+(hm?'See every way to spend a day.':'Ready when you are.')+'</h3><a class="btn" href="'+(hm?'#experiences':'#contact')+'">'+(hm?'All Experiences':'Plan Your Stay')+'</a></div>'});
+$('#xl').innerHTML=EXD.map((e,i)=>'<div class="up"><h3>'+e[0]+'</h3><span>'+e[1]+'</span><p>'+e[2]+'</p></div>').join('');
+$('#galh').innerHTML=[['Lawn at Twin Towers',5,'34vw','twin-lawn'],['Balcony at first light',3,'26vw','still-balcony'],['Jade River at dusk',4,'34vw','jade-winter'],['Fire pit evening',3,'26vw','jade-firepit'],['Aura dining room',4,'26vw','twin-restaurant'],['Pines from the balcony',5,'26vw','still-lawn'],['Golden hour on the ridge',6,'30vw','valley-sunset'],['Snow on the Lidder',6,'30vw','hero-snow']].map(g=>'<div class="tl rv" style="--s:'+g[1]+';--h:'+g[2]+'"><div class="im" data-img="'+g[3]+'"></div><span>'+g[0]+'</span></div>').join('');
+$('#gal2').innerHTML=GL.map((g,i)=>'<div class="gt rv" data-c="'+g[2]+'" data-i="'+i+'" tabindex="0" role="button" aria-label="Open '+g[0]+'"><div class="im" data-img="'+g[1]+'"></div><span>'+g[0]+'</span></div>').join('');
+$('#jg').innerHTML=JR.map(j=>'<a class="jc" href="https://jaderiverresort.defoy.in/post/'+j[3]+'" target="_blank" rel="noopener"><div class="rv"><div class="im" data-img="'+j[4]+'"></div></div><div class="jb"><small>Travel guide · '+j[1]+'</small><h3>'+j[0]+'</h3><p>'+j[2]+'</p></div></a>').join('');
+const bgIO=('IntersectionObserver'in window)?new IntersectionObserver((es,o)=>{es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;el.style.backgroundImage='url('+el.dataset.bg+')';el.removeAttribute('data-bg');o.unobserve(el)})},{rootMargin:'900px 0px'}):null;
+$$('[data-img]').forEach(e=>{const u=IMG[e.dataset.img];if(!u)return;if(e.closest('.hero,.ph,.band')){e.style.backgroundImage='url('+u+')';return}e.dataset.bg=u;if(bgIO)bgIO.observe(e);else e.style.backgroundImage='url('+u+')'});
+function split(el){el.innerHTML=el.innerHTML.replace(/(<[^>]+>)|([^<\s]+)/g,(m,t,w)=>t||'<span class="w"><i>'+w+'</i></span>')}
+$$('[data-split]').forEach(split);
+$$('.big').forEach(b=>b.innerHTML=b.textContent.split(' ').map(w=>'<span>'+w+'</span>').join(' '));
+
+$$('.ex').forEach(e=>e.insertAdjacentHTML('beforeend','<div class="xp"><b>01</b><div class="bar"><i></i></div><span>06</span></div>'));
+const dsec=$$('.page[data-page="home"] [data-dot]');
+$('#dots').innerHTML=dsec.map(s=>'<button type="button" aria-label="'+s.dataset.dot+'"><span>'+s.dataset.dot+'</span><i></i></button>').join('');
+const dbt=$$('#dots button');
+dbt.forEach((b,i)=>b.onclick=()=>lenis?lenis.scrollTo(dsec[i],{duration:2,easing:x=>1-Math.pow(1-x,4)}):dsec[i].scrollIntoView({behavior:'smooth'}));
+const dc=$('#dust'),dx=dc.getContext('2d');let dw=0,dh=0,dp=[];
+function dsz(){const r=dc.getBoundingClientRect();dw=dc.width=r.width;dh=dc.height=r.height;dp=Array.from({length:70},()=>({x:Math.random()*dw,y:Math.random()*dh,r:.6+Math.random()*1.8,v:.15+Math.random()*.45,s:Math.random()*6.28,a:.25+Math.random()*.6}))}
+addEventListener('resize',()=>{if(active==='home')dsz()});
+gsap.ticker.add(()=>{if(active!=='home'||scrollY>innerHeight||rm)return;dx.clearRect(0,0,dw,dh);dp.forEach(p=>{p.y-=p.v;p.x+=Math.sin(p.s+=.01)*.3;if(p.y<-5){p.y=dh+5;p.x=Math.random()*dw}dx.beginPath();dx.arc(p.x,p.y,p.r,0,6.28);dx.fillStyle='rgba(236,222,187,'+(p.a*(.6+.4*Math.sin(p.s*3)))+')';dx.fill()})});
+/* smooth scroll */
+let lenis=null;
+if(window.Lenis&&!rm){lenis=new Lenis({lerp:.075,wheelMultiplier:.9});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+
+/* one-time handlers */
+const pns=$$('.pn');pns.forEach(el=>{const o=()=>pns.forEach(x=>x.classList.toggle('o',x===el));el.addEventListener('mouseenter',()=>matchMedia('(min-width:861px)').matches&&o());el.addEventListener('click',o);el.addEventListener('focusin',o)});
+$$('.fq').forEach(q=>q.querySelector('button').onclick=()=>{const o=q.classList.toggle('o');q.querySelector('button').setAttribute('aria-expanded',o)});
+/* form: posts to a form endpoint when one is configured, otherwise opens the visitor's mail app */
+const FORM_ENDPOINT=''; /* e.g. 'https://formspree.io/f/your-id' */
+$$('.fm').forEach(f=>f.onsubmit=async e=>{
+ e.preventDefault();
+ const ok=f.nextElementSibling;
+ const show=()=>gsap.to(f,{opacity:0,y:-20,duration:.5,onComplete:()=>{f.style.display='none';ok.style.display='block';gsap.from(ok,{y:30,opacity:0,duration:1,ease:'power3.out'})}});
+ const compose=()=>{
+  const d=new FormData(f),v=k=>String(d.get(k)||'');
+  const subject='Enquiry — '+(v('interest')||'Defoy Hotels & Resorts');
+  const body='Name: '+v('name')+'\nEmail: '+v('email')+'\nInterested in: '+v('interest')+'\nTravel dates: '+v('dates')+'\n\n'+v('message');
+  location.href='mailto:info@defoy.in?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  setTimeout(show,400);
+ };
+ if(FORM_ENDPOINT){
+  try{const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)});if(!r.ok)throw 0;show()}
+  catch(_){compose()}
+ }else compose();
+});
+$('#bg').onclick=()=>{const o=$('#menu').classList.toggle('o');$('#bg').setAttribute('aria-expanded',o);$('#bg').textContent=o?'Close':'Menu';$('#nav').classList.toggle('sc',o||scrollY>80)};
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;const m=$('#menu');if(!m.classList.contains('o'))return;m.classList.remove('o');$('#bg').setAttribute('aria-expanded','false');$('#bg').textContent='Menu';$('#nav').classList.toggle('sc',scrollY>80)});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;$('#menu').classList.remove('o');$('#bg').textContent='Menu';if(a.dataset.int)$$('.int').forEach(s=>s.value=a.dataset.int)});
+$('#go').onclick=()=>{const v=$('#sel').value;if(v==='#amber'){$$('.int').forEach(s=>s.value='Amber Resort');location.hash='contact'}else open(v,'_blank','noopener')};
+/* gallery filter and lightbox */
+const gts=$$('.gt');let vis=gts,li=0;
+const ROWS=[[5,3,4],[3,4,5],[6,6],[4,4,4]],HS=['34vw','26vw','30vw','28vw'];
+function lay(v){let i=0,r=0;while(i<v.length){let row=ROWS[r%ROWS.length];const left=v.length-i;if(left<row.length)row=left===1?[12]:[6,6];row.forEach((s,j)=>{v[i+j].style.setProperty('--s',s);v[i+j].style.setProperty('--h',HS[r%HS.length])});i+=row.length;r++}}
+lay(gts);
+$$('#fl2 button').forEach(b=>b.onclick=()=>{$$('#fl2 button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;
+ gsap.to(gts,{opacity:0,scale:.96,duration:.35,onComplete:()=>{gts.forEach(g=>g.style.display=(f==='All'||g.dataset.c===f)?'':'none');vis=gts.filter(g=>g.style.display!=='none');lay(vis);gsap.fromTo(vis,{clipPath:'inset(100% 0% 0% 0% round 14px)',opacity:1,scale:1},{clipPath:'inset(0% 0% 0% 0% round 14px)',opacity:1,scale:1,stagger:.07,duration:1.2,ease:'power4.out'});ScrollTrigger.refresh()}})});
+function lb(i,o){li=(i+vis.length)%vis.length;const g=vis[li],k=GL[+g.dataset.i];$('#lbi').style.backgroundImage='url('+IMG[k[1]]+')';$('#lbc').textContent=k[0];
+ if(o){const r=g.getBoundingClientRect();$('#lb').style.display='block';lenis&&lenis.stop();gsap.fromTo('#lb',{clipPath:'circle(0% at '+(r.left+r.width/2)+'px '+(r.top+r.height/2)+'px)'},{clipPath:'circle(150% at '+(r.left+r.width/2)+'px '+(r.top+r.height/2)+'px)',duration:1.1,ease:'power3.inOut'})}
+ else gsap.fromTo('#lbi',{scale:1.06,opacity:.5},{scale:1,opacity:1,duration:.8,ease:'power3.out'})}
+function lbx(){gsap.to('#lb',{clipPath:'circle(0% at 50% 50%)',duration:.8,ease:'power3.inOut',onComplete:()=>{$('#lb').style.display='none';lenis&&lenis.start()}})}
+gts.forEach(g=>{g.onclick=()=>lb(vis.indexOf(g),1);g.onkeydown=e=>{if(e.key==='Enter')lb(vis.indexOf(g),1)}});
+$('#lbx').onclick=lbx;$('#lbn').onclick=()=>lb(li+1);$('#lbp').onclick=()=>lb(li-1);
+addEventListener('keydown',e=>{if($('#lb').style.display!=='block')return;if(e.key==='Escape')lbx();if(e.key==='ArrowRight')lb(li+1);if(e.key==='ArrowLeft')lb(li-1)});
+
+/* hero slideshow */
+const sls=$$('.sl'),bars=$$('#bars i');let cur=0,heroCall=null,mm=null,active='',busy=false,tv=0,sv=0,mqT=null,dirv=1,velv=0;
+function slide(i,first){
+ const n=sls[i],o=sls[cur];
+ if(first){gsap.set(sls,{clipPath:'circle(0% at 78% 68%)',zIndex:1});gsap.set(n,{clipPath:'circle(150% at 78% 68%)',zIndex:2})}
+ else{gsap.set(n,{zIndex:3,clipPath:'circle(0% at 78% 68%)'});gsap.to(n,{clipPath:'circle(150% at 78% 68%)',duration:2,ease:'power3.inOut',onComplete:()=>{gsap.set(o,{zIndex:1,clipPath:'circle(0% at 78% 68%)'});gsap.set(n,{zIndex:2})}})}
+ gsap.fromTo(n.firstChild,{scale:1.3},{scale:1.03,duration:10,ease:'power2.out'});
+ gsap.set(bars,{scaleX:0});gsap.to(bars[i],{scaleX:1,duration:6.5,ease:'none'});
+ cur=i;heroCall=gsap.delayedCall(6.5,()=>slide((cur+1)%sls.length));
+}
+/* per-page animation */
+function chrome(){
+ gsap.to('#pr',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
+ ScrollTrigger.create({onUpdate:s=>{$('#nav').classList.toggle('sc',s.scroll()>80||$('#menu').classList.contains('o'));$('#nav').classList.toggle('hd',s.direction===1&&s.scroll()>600&&!$('#menu').classList.contains('o'));tv=gsap.utils.clamp(-8,8,s.getVelocity()/-250);dirv=s.direction||dirv;velv=Math.abs(s.getVelocity())}});
+}
+gsap.ticker.add(()=>{tv*=.92;velv*=.96;sv+=(tv-sv)*.15;if(mqT)mqT.timeScale(mqT.timeScale()+(dirv*(1+velv/350)-mqT.timeScale())*.08);$$('.sk').forEach(k=>k.style.transform='skewX('+sv.toFixed(2)+'deg)')});
+function anim(r){
+ r.querySelectorAll('[data-split]').forEach(h=>{if(h.closest('.hero,.ph,.zm,.ex'))return;gsap.to(h.querySelectorAll('.w i'),{yPercent:0,stagger:.06,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 88%'}})});
+ r.querySelectorAll('.rv').forEach(w=>{if(w.matches('.tl,.gt'))return;const im=w.querySelector('.im');
+  gsap.fromTo(w,{clipPath:'inset(10% 7% 10% 7% round 14px)'},{clipPath:'inset(0% 0% 0% 0% round 14px)',ease:'none',scrollTrigger:{trigger:w,start:'top 94%',end:'top 45%',scrub:true}});
+  gsap.fromTo(im,{scale:1.3,yPercent:-7},{scale:1.04,yPercent:7,ease:'none',scrollTrigger:{trigger:w,start:'top bottom',end:'bottom top',scrub:true}})});
+ r.querySelectorAll('.gal .tl,.gal2 .gt').forEach((w,i)=>{
+  const im=w.querySelector('.im'),sp=w.querySelector('span');
+  gsap.timeline({delay:(i%3)*.14,scrollTrigger:{trigger:w,start:'top 90%'}})
+   .fromTo(w,{clipPath:'inset(100% 0% 0% 0% round 14px)'},{clipPath:'inset(0% 0% 0% 0% round 14px)',duration:1.5,ease:'power4.out'})
+   .fromTo(im,{scale:1.5,yPercent:9},{scale:1,yPercent:0,duration:2.1,ease:'power3.out',clearProps:'transform'},0)
+   .from(sp,{y:26,opacity:0,duration:.9,ease:'power3.out'},.7);
+ });
+ r.querySelectorAll('.band').forEach(b=>gsap.fromTo(b.querySelector('.im'),{yPercent:-10,scale:1.25},{yPercent:10,scale:1.05,ease:'none',scrollTrigger:{trigger:b,start:'top bottom',end:'bottom top',scrub:true}}));
+ r.querySelectorAll('.ph').forEach(h=>gsap.to(h.querySelector('.im'),{yPercent:12,ease:'none',scrollTrigger:{trigger:h,start:'top top',end:'bottom top',scrub:true}}));
+ r.querySelectorAll('.big').forEach(b=>gsap.fromTo(b.querySelectorAll('span'),{opacity:.5},{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:b,start:'top 80%',end:'bottom 55%',scrub:.6}}));
+ r.querySelectorAll('.stat b').forEach(el=>{const n=+el.dataset.n,o={v:0};el.textContent='0';ScrollTrigger.create({trigger:el,start:'top 90%',once:true,onEnter:()=>gsap.to(o,{v:n,duration:2.4,ease:'power3.out',onUpdate:()=>el.textContent=Math.round(o.v).toLocaleString('en-IN')})})});
+ r.querySelectorAll('.way').forEach(w=>gsap.fromTo(w.querySelectorAll('path'),{strokeDashoffset:1},{strokeDashoffset:0,duration:2,ease:'power2.out',stagger:.15,scrollTrigger:{trigger:w,start:'top 82%'}}));
+ r.querySelectorAll('.up,.jb,.xg .xc,.three>div').forEach(e=>gsap.from(e,{y:46,opacity:0,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 90%'}}));
+ r.querySelectorAll('.mapw').forEach(m=>{gsap.timeline({scrollTrigger:{trigger:m,start:'top 75%',end:'bottom 45%',scrub:1}}).fromTo(m.querySelector('.river'),{strokeDashoffset:1},{strokeDashoffset:0,duration:3,ease:'none'}).from(m.querySelectorAll('.pin'),{scale:0,opacity:0,stagger:.6,duration:.6,ease:'back.out(2)'},.4);gsap.from(m.querySelectorAll('.dist li'),{x:-30,opacity:0,stagger:.1,duration:1,ease:'power3.out',scrollTrigger:{trigger:m.querySelector('.dist'),start:'top 85%'}})});
+
+ if(r.querySelector('.hero')){
+  gsap.to('#sls',{scale:1.14,yPercent:10,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.hero .hc',{yPercent:-18,opacity:0,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'70% top',scrub:true}});
+  r.querySelectorAll('.mt').forEach(m=>{mqT=gsap.to(m,{xPercent:-50,duration:42,repeat:-1,ease:'none'})});
+  dsec.forEach((s,i)=>ScrollTrigger.create({trigger:s,start:'top 55%',end:'bottom 55%',onToggle:q=>{if(q.isActive)dbt.forEach((b,j)=>b.classList.toggle('on',j===i))}}));
+ }
+ r.querySelectorAll('.day').forEach(dy=>{
+  const im=[...dy.querySelectorAll('.dy-i')],sl=[...dy.querySelectorAll('.dy-s')],n=sl.length,lab=sl.map(x=>x.querySelector('.tm').textContent),cl=dy.querySelector('.dyc'),br=dy.querySelector('.dyp .bar i');
+  gsap.set(sl,{opacity:0,y:50});gsap.set(sl[0],{opacity:1,y:0});gsap.set(im.slice(1),{clipPath:'inset(100% 0% 0% 0%)'});
+  const tl=gsap.timeline({scrollTrigger:{trigger:dy,start:'top top',end:'+='+(n*95)+'%',pin:true,scrub:1,onUpdate:s=>{cl.textContent=lab[Math.min(n-1,Math.round(s.progress*(n-1)))];br.style.transform='scaleX('+s.progress+')'}}});
+  gsap.fromTo(im[0],{scale:1.2},{scale:1,duration:2,ease:'power2.out'});
+  for(let k=1;k<n;k++){tl.to(sl[k-1],{opacity:0,y:-40,duration:.5},'+=.5').fromTo(im[k],{clipPath:'inset(100% 0% 0% 0%)',scale:1.2},{clipPath:'inset(0% 0% 0% 0%)',scale:1,duration:1.3,ease:'power2.inOut'},'<').fromTo(sl[k],{opacity:0,y:60},{opacity:1,y:0,duration:.9,ease:'power3.out'},'>-.6')}
+  tl.to({},{duration:.7});
+ });
+ r.querySelectorAll('.zm').forEach(z=>{
+  gsap.timeline({scrollTrigger:{trigger:z,start:'top top',end:'+=140%',pin:true,scrub:1}})
+   .fromTo(z.querySelector('.zm-i'),{clipPath:'inset(26% 30% 26% 30% round 24px)',scale:1.35},{clipPath:'inset(0% 0% 0% 0% round 0px)',scale:1,ease:'none',duration:1})
+   .fromTo(z.querySelector('.zm-o'),{opacity:0},{opacity:1,duration:.5},.45)
+   .to(z.querySelectorAll('.w i'),{yPercent:0,stagger:.08,duration:.6,ease:'power3.out'},.6);
+ });
+ r.querySelectorAll('.rows').forEach(s=>{gsap.fromTo(s.querySelector('.r1'),{x:'0%'},{x:'-35%',ease:'none',scrollTrigger:{trigger:s,start:'top bottom',end:'bottom top',scrub:1}});gsap.fromTo(s.querySelector('.r2'),{x:'-35%'},{x:'0%',ease:'none',scrollTrigger:{trigger:s,start:'top bottom',end:'bottom top',scrub:1}})});
+ r.querySelectorAll('.stat').forEach(el=>gsap.fromTo(el,{'--l':0},{'--l':1,duration:1.6,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 92%'}}));
+ r.querySelectorAll('.way>div').forEach(e=>gsap.from(e,{y:50,opacity:0,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 90%'}}));
+ gsap.from('footer .fl',{y:60,opacity:0,duration:1.3,ease:'power3.out',scrollTrigger:{trigger:'footer',start:'top 92%'}});
+ r.querySelectorAll('.xi0 h2').forEach(h=>ScrollTrigger.create({trigger:r.querySelector('.ex'),start:'top 75%',once:true,onEnter:()=>gsap.to(h.querySelectorAll('.w i'),{yPercent:0,stagger:.07,duration:1.4,ease:'expo.out'})}));
+ if(r.querySelector('.ex')&&matchMedia('(min-width:861px)').matches){mm=gsap.matchMedia();mm.add('(min-width:861px)',()=>{const t=r.querySelector('.trk'),ex=r.querySelector('.ex'),d=()=>t.scrollWidth-innerWidth;
+  const tw=gsap.to(t,{x:()=>-d(),ease:'none',scrollTrigger:{trigger:ex,start:'top top',end:()=>'+='+d(),pin:true,scrub:1,invalidateOnRefresh:true,onUpdate:s=>{const xp=ex.querySelector('.xp');if(xp){xp.querySelector('i').style.transform='scaleX('+s.progress+')';xp.querySelector('b').textContent=String(Math.min(6,Math.floor(s.progress*6)+1)).padStart(2,'0')}}}});
+  r.querySelectorAll('.trk .xc').forEach(c=>{gsap.fromTo(c.querySelector('.im'),{xPercent:-9},{xPercent:9,ease:'none',scrollTrigger:{trigger:c,containerAnimation:tw,start:'left right',end:'right left',scrub:true}});gsap.fromTo(c,{scale:.88,opacity:.45},{scale:1,opacity:1,ease:'none',scrollTrigger:{trigger:c,containerAnimation:tw,start:'left 98%',end:'left 55%',scrub:true}})})})}
+}
+function reveal(p,r){
+ if(p==='home'){slide(0,true);gsap.to(r.querySelectorAll('.hero h1 .w i'),{yPercent:0,stagger:.09,duration:1.5,ease:'expo.out'});gsap.to(r.querySelectorAll('.hero .f'),{opacity:1,y:0,stagger:.12,duration:1.2,ease:'power3.out',delay:.5})}
+ else{const h=r.querySelector('.ph');gsap.to(h.querySelectorAll('.w i'),{yPercent:0,stagger:.08,duration:1.5,ease:'expo.out'});gsap.to(h.querySelectorAll('.f'),{opacity:1,y:0,stagger:.1,duration:1.2,ease:'power3.out',delay:.4});gsap.fromTo(h.querySelector('.im'),{scale:1.25},{scale:1,duration:2.4,ease:'power2.out'})}
+}
+function showPage(p,defer){
+ ScrollTrigger.getAll().forEach(t=>t.kill(true));if(heroCall){heroCall.kill();heroCall=null}if(mm){mm.revert();mm=null}if(mqT){mqT.kill();mqT=null}
+ $$('.page').forEach(x=>x.style.display=x.dataset.page===p?'block':'none');
+ active=p;document.title=TITLE[p];$('#dots').style.display=(p==='home'&&innerWidth>860)?'flex':'none';if(p==='home')dsz();
+ scrollTo(0,0);lenis&&lenis.scrollTo(0,{immediate:true,force:true});
+ $$('#nav .nl a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+p));
+ const r=$('.page[data-page="'+p+'"]');
+ gsap.set(r.querySelectorAll('.w i'),{yPercent:115});gsap.set(r.querySelectorAll('.hero .f,.ph .f'),{opacity:0,y:30});
+ chrome();anim(r);ScrollTrigger.refresh();
+ if(!defer)reveal(p,r);
+}
+const hp=()=>{const h=location.hash.slice(1);return PAGES.includes(h)?h:'home'};
+function swap(p){
+ if(p===active||busy)return;busy=true;
+ gsap.timeline({onComplete:()=>{busy=false;if(hp()!==active)swap(hp())}}).set('#pt',{yPercent:100,display:'block'}).to('#pt',{yPercent:0,duration:.85,ease:'power3.inOut'})
+  .add(()=>showPage(p,true)).to('#pt',{yPercent:-100,duration:.95,ease:'power3.inOut'},'+=.1').add(()=>reveal(p,$('.page[data-page="'+p+'"]')),'-=.6').set('#pt',{display:'none'});
+}
+addEventListener('hashchange',()=>swap(hp()));
+/* loader */
+showPage(hp(),true);
+$('.lgi').style.opacity=0;
+const L=gsap.timeline();
+L.to('.lgi',{opacity:1,duration:1.1,ease:'power2.out'}).to('.lln',{scaleX:1,duration:1.1,ease:'power2.inOut'},'-=.5')
+ .to(['.lgi','.lln'],{opacity:0,duration:.5},'+=.15')
+ .to('.lp.t',{yPercent:-100,duration:1.5,ease:'expo.inOut'},'-=.1').to('.lp.b',{yPercent:100,duration:1.5,ease:'expo.inOut'},'<')
+ .add(()=>reveal(active,$('.page[data-page="'+active+'"]')),'-=1')
+ .set('#ld',{display:'none'});
+if(rm)L.progress(1);
+</script>
+</body>
+</html>

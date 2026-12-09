@@ -1,0 +1,15 @@
+import {
+  createImageUrlBuilder,
+  type SanityImageSource,
+} from "@sanity/image-url";
+import { dataset, projectId, sanityConfigured } from "../env";
+
+const builder = sanityConfigured
+  ? createImageUrlBuilder({ projectId, dataset })
+  : null;
+
+export function urlFor(source: SanityImageSource) {
+  return builder ? builder.image(source) : null;
+}
+
+export type { SanityImageSource };

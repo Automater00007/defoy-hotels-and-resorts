@@ -1,0 +1,109 @@
+"use client";
+
+import { useCallback, useEffect, useRef } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { gsap } from "gsap";
+import SiteNav from "@/components/SiteNav";
+import SiteFooter from "@/components/SiteFooter";
+import PageNavButtons from "@/components/PageNavButtons";
+import SiteMotion from "@/components/SiteMotion";
+import { TransitionContext } from "@/components/ui/TransitionContext";
+import { sanityConfigured } from "@/sanity/env";
+import PreviewBridge from "@/components/PreviewBridge";
+
+/** Marketing-site chrome plus the prototype's curtain page transition. */
+export default function SiteChrome({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const curtain = useRef<HTMLDivElement>(null);
+  const first = useRef(true);
+
+  const navigate = useCallback(
+    (href: string) => {
+      if (href === pathname || !curtain.current) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      gsap
+        .timeline()
+        .set(curtain.current, { display: "block", yPercent: 100 })
+        .to(curtain.current, {
+          yPercent: 0,
+          duration: 0.85,
+          ease: "power3.inOut",
+          onComplete: () => {
+            (window as unknown as { __defoyRevertPins?: () => void }).__defoyRevertPins?.();
+            router.push(href);
+          },
+        });
+    },
+    [pathname, router],
+  );
+
+  useEffect(() => {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    // The studio owns its own viewport; never wrap it in the marketing chrome.
+  }, []);
+
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    window.scrollTo(0, 0);
+    if (!curtain.current) return;
+    gsap
+      .timeline()
+      .to(curtain.current, {
+        yPercent: -100,
+        duration: 0.95,
+        ease: "power3.inOut",
+        delay: 0.08,
+      })
+      .set(curtain.current, { display: "none", yPercent: 100 });
+  }, [pathname]);
+
+  const isStudio = pathname?.startsWith("/studio") ?? false;
+
+  if (isStudio) {
+    return <main id="main" className="studio-shell">{children}</main>;
+  }
+
+  return (
+    <TransitionContext.Provider value={navigate}>
+      <a href="#main" className="sr" style={{ position: "absolute", zIndex: 200 }}>
+        Skip to content
+      </a>
+
+      <div className="ld" id="ld">
+        <div className="lp t" />
+        <div className="lp b" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="lgi" src="/logo.png" alt="Defoy" />
+        <i className="lln" />
+      </div>
+      <div className="pt" id="pt" ref={curtain} />
+      <div className="pr" id="pr" />
+
+      <SiteNav />
+
+      <div className="lb" id="lb" role="dialog" aria-modal="true" aria-label="Gallery image">
+        <div className="lbi" id="lbi" />
+        <p id="lbc" />
+        <button className="lbx" id="lbx" type="button">Close</button>
+        <button className="lbn lp1" id="lbp" type="button" aria-label="Previous">‹</button>
+        <button className="lbn lp2" id="lbn" type="button" aria-label="Next">›</button>
+      </div>
+
+      <noscript>
+        <style>{`.ld,.pr,.pt,.menu,.lb{display:none!important}[data-split] .w i{transform:none!important;opacity:1!important}.hero .f,.ph .f{opacity:1!important;transform:none!important}`}</style>
+      </noscript>
+
+      <main id="main">{children}</main>
+      <SiteFooter />
+      <PageNavButtons />
+      <SiteMotion />
+      {sanityConfigured && <PreviewBridge />}
+    </TransitionContext.Provider>
+  );
+}
