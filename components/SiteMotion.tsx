@@ -38,6 +38,7 @@ export default function SiteMotion() {
   /* Global chrome: smooth scroll, progress bar, nav state, marquee skew, dust. */
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let lenis: Lenis | null = null;
     let tick: ((time: number) => void) | null = null;
@@ -215,7 +216,15 @@ export default function SiteMotion() {
       }
     });
 
-    /* Editorial reveals for [data-reveal] elements (journal, experiences). */
+    /* Editorial reveals for [data-reveal] elements — Jade/Twin/Still system. */
+    /* Apply the same reveal language to the marketing sections automatically. */
+    $$<HTMLElement>(
+      "main h2, main .big, main .three > div, main .fq, main .stat, main .jc, main .st, main .xl > div, footer .fc > div, footer .fbar",
+    ).forEach((el) => {
+      if (!el.hasAttribute("data-reveal") && !el.closest(".dy-s")) {
+        el.setAttribute("data-reveal", "");
+      }
+    });
     const revealEls = $$<HTMLElement>("[data-reveal]");
     const revealObserver =
       "IntersectionObserver" in window && revealEls.length
@@ -225,13 +234,27 @@ export default function SiteMotion() {
                 if (!entry.isIntersecting) return;
                 const el = entry.target as HTMLElement;
                 el.classList.add("is-in");
+                el.addEventListener(
+                  "transitionend",
+                  () => el.classList.add("is-settled"),
+                  { once: true },
+                );
                 obs.unobserve(el);
               });
             },
-            { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
+            { threshold: 0.08, rootMargin: "0px 0px -4% 0px" },
           )
         : null;
     revealEls.forEach((el) => revealObserver?.observe(el));
+    /* Safety net: reveal only what is already in/above the viewport, so
+       below-fold images still animate when the visitor scrolls to them. */
+    const revealFallback = window.setTimeout(() => {
+      revealEls.forEach((el) => {
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.95) {
+          el.classList.add("is-in", "is-settled");
+        }
+      });
+    }, 2200);
 
     /* Split headings into word masks. */
     const split = (el: HTMLElement) => {
@@ -452,9 +475,6 @@ export default function SiteMotion() {
           );
         }
       });
-      /* Gallery tiles reveal via the shared IntersectionObserver mask system
-         (data-reveal="mask" in Shared.tsx) — no ScrollTrigger here, so pinned
-         sections above cannot leave the trigger positions stale. */
       $$<HTMLElement>(".band").forEach((band) => {
         const image = band.querySelector<HTMLElement>(".im");
         if (image) {
@@ -607,6 +627,7 @@ export default function SiteMotion() {
             start: "top top",
             end: `+=${count * 95}%`,
             pin: true,
+            anticipatePin: 1,
             scrub: 1,
             onUpdate: (self) => {
               if (label) label.textContent = labels[Math.min(count - 1, Math.round(self.progress * (count - 1)))];
@@ -631,7 +652,7 @@ export default function SiteMotion() {
 
       $$<HTMLElement>(".zm").forEach((zoom) => {
         gsap
-          .timeline({ scrollTrigger: { trigger: zoom, start: "top top", end: "+=140%", pin: true, scrub: 1 } })
+          .timeline({ scrollTrigger: { trigger: zoom, start: "top top", end: "+=140%", pin: true, anticipatePin: 1, scrub: 1 } })
           .fromTo(
             zoom.querySelector(".zm-i"),
             { clipPath: "inset(26% 30% 26% 30% round 24px)", scale: 1.35 },
@@ -643,19 +664,6 @@ export default function SiteMotion() {
             { yPercent: 0, stagger: 0.08, duration: 0.6, ease: "power3.out" },
             0.6,
           );
-      });
-
-      $$<HTMLElement>(".rows").forEach((rows) => {
-        gsap.fromTo(
-          rows.querySelector(".r1"),
-          { x: "0%" },
-          { x: "-35%", ease: "none", scrollTrigger: { trigger: rows, start: "top bottom", end: "bottom top", scrub: 1 } },
-        );
-        gsap.fromTo(
-          rows.querySelector(".r2"),
-          { x: "-35%" },
-          { x: "0%", ease: "none", scrollTrigger: { trigger: rows, start: "top bottom", end: "bottom top", scrub: 1 } },
-        );
       });
 
       $$<HTMLElement>(".ex .xi0 h2").forEach((heading) => {
@@ -688,6 +696,7 @@ export default function SiteMotion() {
               start: "top top",
               end: () => `+=${distance()}`,
               pin: true,
+              anticipatePin: 1,
               scrub: 1,
               invalidateOnRefresh: true,
               onUpdate: (self) => {
@@ -808,14 +817,17 @@ export default function SiteMotion() {
         gsap.set(logo, { opacity: 0 });
         state.intro = gsap.timeline();
         state.intro
-          .to(logo, { opacity: 1, duration: reduce ? 0 : 1.1, ease: "power2.out" })
-          .to(line, { scaleX: 1, duration: reduce ? 0 : 1.1, ease: "power2.inOut" }, "-=.5")
-          .to([logo, line], { opacity: 0, duration: reduce ? 0 : 0.5 }, "+=.15")
-          .to(".lp.t", { yPercent: -100, duration: reduce ? 0 : 1.5, ease: "expo.inOut" }, "-=.1")
-          .to(".lp.b", { yPercent: 100, duration: reduce ? 0 : 1.5, ease: "expo.inOut" }, "<")
-          .add(reveal, "-=1")
+          .to(logo, { opacity: 1, duration: reduce ? 0 : 0.45, ease: "power2.out" })
+          .to(line, { scaleX: 1, duration: reduce ? 0 : 0.5, ease: "power2.inOut" }, "-=.25")
+          .to([logo, line], { opacity: 0, duration: reduce ? 0 : 0.25 }, "+=.1")
+          .to(".lp.t", { yPercent: -100, duration: reduce ? 0 : 0.75, ease: "expo.inOut" }, "-=.05")
+          .to(".lp.b", { yPercent: 100, duration: reduce ? 0 : 0.75, ease: "expo.inOut" }, "<")
+          .add(reveal, "-=.55")
           .set(loader, { display: "none" });
         if (reduce) state.intro.progress(1);
+        window.setTimeout(() => {
+          if (getComputedStyle(loader).display !== "none") loader.style.display = "none";
+        }, 2600);
       } else {
         reveal();
       }
@@ -825,6 +837,7 @@ export default function SiteMotion() {
 
     return () => {
       if (revealTimer) clearTimeout(revealTimer);
+      window.clearTimeout(revealFallback);
       observer?.disconnect();
       revealObserver?.disconnect();
       document.removeEventListener("click", onClick);

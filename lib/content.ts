@@ -378,24 +378,28 @@ export const daySteps = [
   {
     time: "First light",
     title: "The valley wakes slowly.",
+    mark: "valley",
     body: "Mist lifts off the Lidder and the day begins with nothing on the schedule.",
     image: "hero-snow",
   },
   {
     time: "Midday",
     title: "Walk until the path ends.",
+    mark: "path ends",
     body: "River walks, Aru and Betaab by road, and long lunches with a view.",
     image: "jade-balcony",
   },
   {
     time: "Golden hour",
     title: "The light does the decorating.",
+    mark: "light",
     body: "Photographers wander out and the lawns turn gold.",
     image: "hero-fire",
   },
   {
     time: "Night",
     title: "Fire, water and a lot of stars.",
+    mark: "stars",
     body: "Bonfires, long dinners and the sound of the river.",
     image: "twin-bonfire",
   },

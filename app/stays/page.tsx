@@ -21,7 +21,7 @@ export default function StaysPage() {
       <PageHeader
         image="jade-exterior"
         label="Our Stays"
-        title="Four stays, one valley."
+        title={<>Four stays, <em className="mark-sage">one valley.</em></>}
         intro="Each Defoy stay has its own character, its own team and a direct line to the people who run it."
       />
       <section className="iv" style={{ paddingTop: "4vh", paddingBottom: "6vh" }}>
@@ -29,7 +29,7 @@ export default function StaysPage() {
       </section>
       <section className="sd">
         <p className="lab">The valley</p>
-        <h2 data-split>The road ends. The river keeps going.</h2>
+        <h2 data-split>The road ends. The <em className="mark-sage">river keeps going.</em></h2>
         <MapBlock />
       </section>
       <Band image="twin-lawn" />

@@ -24,14 +24,14 @@ export default function AboutPage() {
       <PageHeader
         image="valley-sunset"
         label="About Defoy"
-        title="Small stays, big valley."
+        title={<>Small stays, big <em className="mark-sage">valley.</em></>}
         intro="Defoy Hotels & Resorts is a family of stays in the Lidder valley, Kashmir, run with care and close to our guests."
       />
       <section className="iv">
         <div className="two">
           <div className="stk">
             <p className="lab">Our story</p>
-            <h2 data-split>Built beside the river, not around a lobby.</h2>
+            <h2 data-split>Built <em className="mark-sage">beside the river,</em> not around a lobby.</h2>
           </div>
           <div>
             <BigCopy>
@@ -50,12 +50,12 @@ export default function AboutPage() {
       </section>
       <section className="sd">
         <p className="lab">The Defoy way</p>
-        <h2 data-split>Slow, small and close to home.</h2>
+        <h2 data-split>Slow, small and <em className="mark-sage">close to home.</em></h2>
         <Way />
       </section>
       <section className="dk">
         <p className="lab">In numbers</p>
-        <h2 data-split>Small numbers. That is the point.</h2>
+        <h2 data-split><em className="mark-sage">Small numbers.</em> That is the point.</h2>
         <Stats />
       </section>
       <section className="iv">

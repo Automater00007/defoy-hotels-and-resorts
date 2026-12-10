@@ -13,7 +13,6 @@ import {
   JournalCards,
   MapBlock,
   Marquee,
-  RowsMarquee,
   StaysAccordion,
   Stats,
   Way,
@@ -43,7 +42,7 @@ export default function HomePage() {
         <div className="two">
           <div className="stk">
             <p className="lab">01 / About Defoy</p>
-            <h2 data-split>Small stays, big valley.</h2>
+            <h2 data-split>Small stays, big <em className="mark-sage">valley.</em></h2>
             <TLink className="btn" href="/about" style={{ marginTop: 34 }}>Our Story</TLink>
           </div>
           <div>
@@ -63,7 +62,7 @@ export default function HomePage() {
 
       <section className="dk" data-dot="Our Stays">
         <p className="lab">02 / Our Stays</p>
-        <h2 data-split>Four places, one way of welcoming.</h2>
+        <h2 data-split>Four places, <em className="mark-sage">one way</em> of welcoming.</h2>
         <StaysAccordion />
         <Stats />
         <TLink className="btn" href="/stays" style={{ marginTop: "8vh", background: "var(--iv)" }}>
@@ -75,18 +74,17 @@ export default function HomePage() {
 
       <section className="iv" data-dot="The Defoy Way">
         <p className="lab">04 / The Defoy Way</p>
-        <h2 data-split>Slow, small and close to home.</h2>
+        <h2 data-split>Slow, small and <em className="mark-sage">close to home.</em></h2>
         <Way />
       </section>
 
       <ZoomSection />
 
       <ExperiencesTrack />
-      <RowsMarquee />
 
       <section className="iv" data-dot="Gallery">
         <p className="lab">06 / Gallery</p>
-        <h2 data-split>Frames the valley already made.</h2>
+        <h2 data-split>Frames the <em className="mark-sage">valley</em> already made.</h2>
         <HomeGallery />
         <TLink className="btn" href="/gallery" style={{ marginTop: "7vh" }}>
           Open The Gallery
@@ -95,7 +93,7 @@ export default function HomePage() {
 
       <section className="sd" data-dot="The Valley">
         <p className="lab">07 / The Valley</p>
-        <h2 data-split>Close to everything that matters.</h2>
+        <h2 data-split>Close to <em className="mark-sage">everything</em> that matters.</h2>
         <p className="section-intro">
           Our first properties sit along the Lidder, a short drive from the
           meadows and the river road. Srinagar is a day&apos;s drive away; the
@@ -106,13 +104,13 @@ export default function HomePage() {
 
       <section className="iv" data-dot="Journal">
         <p className="lab">08 / Journal</p>
-        <h2 data-split>Notes from the slow side.</h2>
+        <h2 data-split>Notes from the <em className="mark-sage">slow side.</em></h2>
         <JournalCards />
       </section>
 
       <section className="sd" data-dot="Good to Know">
         <p className="lab">09 / Good to Know</p>
-        <h2 data-split>Questions, answered.</h2>
+        <h2 data-split>Questions, <em className="mark-sage">answered.</em></h2>
         <FaqList />
       </section>
 

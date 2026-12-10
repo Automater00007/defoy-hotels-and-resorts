@@ -33,7 +33,7 @@ export function Hero() {
       <div className="cue"><i />Scroll</div>
       <div className="hc">
         <p className="lab f">Kashmir · Lidder valley</p>
-        <h1 data-split>Life, slowed by the valley.</h1>
+        <h1 data-split>Life, slowed by the <em className="mark-sage">valley.</em></h1>
         <p className="f">
           A collection of independent stays in Kashmir. Riverside rooms,
           mountain hotels and a slower way to be here — each with its own
@@ -68,7 +68,7 @@ export function PageHeader({
 }: {
   image: ImgKey;
   label: string;
-  title: string;
+  title: ReactNode;
   intro: string;
 }) {
   return (
@@ -89,7 +89,7 @@ export function Band({ image = "hero-pool" }: { image?: ImgKey }) {
       <Bg k={image} />
       <div>
         <p className="lab">Plan your stay</p>
-        <h2 data-split>Come slow down.</h2>
+        <h2 data-split>Come <em className="mark-sage">slow down.</em></h2>
         <p>Tell us what you are planning and we will point you to the right stay.</p>
         <TLink className="btn" href="/contact">Plan Your Stay</TLink>
       </div>
@@ -171,7 +171,6 @@ export function AboutBlocks() {
     <div className="three">
       <div><h3>Who we are</h3><p>Defoy Hotels &amp; Resorts, operated by Defoy Innovation Solutions Pvt Ltd.</p></div>
       <div><h3>What we run</h3><p>Four stays, each with its own character: Jade River, Twin Towers, Still Season and Amber Resort.</p></div>
-      <div><h3>Where we are</h3><p>Our first properties are in the Lidder valley of Jammu &amp; Kashmir, between 2,130 and 2,200 metres. It is where the collection began.</p></div>
     </div>
   );
 }
@@ -243,7 +242,12 @@ export function DayInValley() {
         {daySteps.map((step) => (
           <div className="dy-s" key={step.time}>
             <p className="tm">{step.time}</p>
-            <h2>{step.title}</h2>
+            <h2>
+              {(() => {
+                const [before, after] = step.title.split(step.mark);
+                return <>{before}<em className="mark-sage">{step.mark}</em>{after}</>;
+              })()}
+            </h2>
             <p>{step.body}</p>
           </div>
         ))}
@@ -258,7 +262,7 @@ export function ZoomSection() {
     <section className="zm">
       <Bg k="jade-window" className="zm-i" />
       <div className="zm-o" />
-      <div className="zm-t"><h2 data-split>Every stay is built to face the valley.</h2></div>
+      <div className="zm-t"><h2 data-split>Every stay is built to face the <em className="mark-sage">valley.</em></h2></div>
     </section>
   );
 }
@@ -270,7 +274,11 @@ export function ExperiencesTrack({ home = true }: { home?: boolean }) {
         <div className="xi0">
           <p className="lab">{home ? "05 / Experiences" : "Six ways"}</p>
           <h2 data-split>
-            {home ? "Nothing is scheduled. Everything is possible." : "Six ways to do nothing very well."}
+            {home ? (
+              <>Nothing is scheduled. <em className="mark-sage">Everything is possible.</em></>
+            ) : (
+              <>Six ways to do nothing <em className="mark-sage">very well.</em></>
+            )}
           </h2>
           <p>Six ways to spend a day in the valley, none of them on a timetable.</p>
           <span className="hint"><i />Keep scrolling</span>
@@ -295,17 +303,6 @@ export function ExperiencesTrack({ home = true }: { home?: boolean }) {
   );
 }
 
-export function RowsMarquee() {
-  const words = ["Slow down", "Breathe in", "Listen to the river"];
-  const row = () => <>{[0, 1].map((n) => words.map((word) => <span key={`${n}-${word}`}>{word}<b /></span>))}</>;
-  return (
-    <section className="rows sd" aria-hidden="true">
-      <div className="rw r1">{row()}</div>
-      <div className="rw o r2">{row()}</div>
-    </section>
-  );
-}
-
 export function HomeGallery() {
   return (
     <div className="gal">
@@ -313,7 +310,7 @@ export function HomeGallery() {
         <div
           className="tl rv"
           data-reveal="mask"
-          style={{ "--s": tile.s, "--h": tile.h, "--reveal-delay": `${(i % 3) * 110}ms` } as CSSProperties}
+          style={{ "--s": tile.s, "--h": tile.h, "--reveal-delay": `${(i % 3) * 120}ms` } as CSSProperties}
           key={tile.caption}
         >
           <Bg k={tile.image} className="im reveal-media" />
@@ -336,7 +333,7 @@ export function GalleryTiles() {
           tabIndex={0}
           role="button"
           aria-label={`Open ${tile.caption}`}
-          style={{ "--reveal-delay": `${(i % 3) * 110}ms` } as CSSProperties}
+          style={{ "--reveal-delay": `${(i % 3) * 120}ms` } as CSSProperties}
           key={tile.caption}
         >
           <Bg k={tile.image} className="im reveal-media" />

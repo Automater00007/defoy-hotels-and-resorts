@@ -20,7 +20,7 @@ export default function GalleryPage() {
       <PageHeader
         image="jade-balcony"
         label="Gallery"
-        title="Frames the valley already made."
+        title={<>Frames the <em className="mark-sage">valley</em> already made.</>}
         intro="A few frames from our stays and the valley around them."
       />
       <section className="iv">

@@ -20,7 +20,7 @@ export default function ContactPage() {
       <PageHeader
         image="hero-pool"
         label="Contact"
-        title="Come slow down."
+        title={<>Come <em className="mark-sage">slow down.</em></>}
         intro="Tell us what you are planning and we will point you to the right stay."
       />
       <section className="iv"><ContactBlock /></section>

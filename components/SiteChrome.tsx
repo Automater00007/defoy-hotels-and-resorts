@@ -26,13 +26,19 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
       }
       gsap
         .timeline()
-        .set(curtain.current, { display: "block", yPercent: 100 })
+        .set(curtain.current, { display: "block", clipPath: "inset(100% 0% 0% 0%)", opacity: 1 })
         .to(curtain.current, {
-          yPercent: 0,
-          duration: 0.85,
+          clipPath: "inset(0% 0% 0% 0%)",
+          duration: 0.6,
           ease: "power3.inOut",
           onComplete: () => {
             (window as unknown as { __defoyRevertPins?: () => void }).__defoyRevertPins?.();
+            try {
+              const depth = Number(sessionStorage.getItem("defoy:nav-depth") || 0);
+              sessionStorage.setItem("defoy:nav-depth", String(depth + 1));
+            } catch {
+              /* private mode — fall back to referrer/history heuristics */
+            }
             router.push(href);
           },
         });
@@ -52,15 +58,26 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
     }
     window.scrollTo(0, 0);
     if (!curtain.current) return;
-    gsap
+    const el = curtain.current;
+    const tl = gsap
       .timeline()
-      .to(curtain.current, {
-        yPercent: -100,
-        duration: 0.95,
-        ease: "power3.inOut",
-        delay: 0.08,
+      .to(el, {
+        clipPath: "inset(0% 0% 100% 0%)",
+        duration: 0.7,
+        ease: "expo.inOut",
+        delay: 0.05,
       })
-      .set(curtain.current, { display: "none", yPercent: 100 });
+      .set(el, { display: "none", clipPath: "inset(100% 0% 0% 0%)", opacity: 0 });
+    // Never leave the overlay stuck if a route fails to resolve.
+    const failsafe = window.setTimeout(() => {
+      if (el.style.display === "block") {
+        gsap.set(el, { display: "none", clipPath: "inset(100% 0% 0% 0%)", opacity: 0 });
+      }
+    }, 2400);
+    return () => {
+      tl.kill();
+      window.clearTimeout(failsafe);
+    };
   }, [pathname]);
 
   const isStudio = pathname?.startsWith("/studio") ?? false;
