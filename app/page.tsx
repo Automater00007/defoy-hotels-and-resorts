@@ -14,6 +14,7 @@ import {
   MapBlock,
   Marquee,
   StaysAccordion,
+  StaysCards,
   Stats,
   Way,
   ZoomSection,
@@ -64,6 +65,7 @@ export default function HomePage() {
         <p className="lab">02 / Our Stays</p>
         <h2 data-split>Four places, <em className="mark-sage">one way</em> of welcoming.</h2>
         <StaysAccordion />
+        <StaysCards />
         <Stats />
         <TLink className="btn" href="/stays" style={{ marginTop: "8vh", background: "var(--iv)" }}>
           View All Stays

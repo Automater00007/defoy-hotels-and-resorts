@@ -1,10 +1,5 @@
 import type { Metadata } from "next";
-import {
-  Band,
-  GalleryFilters,
-  GalleryTiles,
-  PageHeader,
-} from "@/components/sections/Shared";
+import { Band, GalleryTiles, PageHeader } from "@/components/sections/Shared";
 import { socialMeta } from "@/lib/seo";
 
 export const metadata: Metadata = socialMeta({
@@ -24,7 +19,6 @@ export default function GalleryPage() {
         intro="A few frames from our stays and the valley around them."
       />
       <section className="iv">
-        <GalleryFilters />
         <GalleryTiles />
       </section>
       <Band image="hero-pool" />

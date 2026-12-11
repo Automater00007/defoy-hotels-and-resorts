@@ -35,11 +35,6 @@ export function Hero() {
       <div className="hc">
         <p className="lab f">Kashmir · Lidder valley</p>
         <h1 data-split>Life, slowed by the <em className="mark-sage">valley.</em></h1>
-        <p className="f">
-          A collection of independent stays in Kashmir. Riverside rooms,
-          mountain hotels and a slower way to be here — each with its own
-          character.
-        </p>
         <div className="f">
           <TLink className="btn" href="/stays">Explore Our Stays</TLink>
           <TLink className="btn gh" href="/about">Our Story</TLink>
@@ -203,6 +198,42 @@ export function StaysAccordion() {
   );
 }
 
+/** Mobile-first replacement for the accordion: all four stays, no hidden properties. */
+export function StaysCards() {
+  return (
+    <div className="stays-cards">
+      {stays.map((stay, i) => (
+        <article
+          className="sc-card"
+          key={stay.n}
+          data-reveal
+          style={{ ["--reveal-delay" as string]: `${i * 90}ms` }}
+        >
+          <Bg k={stay.i} />
+          <div className="sc-body">
+            <p className="sc-k">0{i + 1} / 0{stays.length}</p>
+            <h3>{stay.n}</h3>
+            <p className="sc-t">{stay.t}</p>
+            <p className="sc-d">{stay.d}</p>
+            <div className="chips">
+              {stay.m.map((chip) => <span key={chip}>{chip}</span>)}
+            </div>
+            {stay.u ? (
+              <a className="btn" href={stay.u} target="_blank" rel="noopener noreferrer">
+                Visit {stay.n}
+              </a>
+            ) : (
+              <TLink className="btn" href="/contact" data-int={stay.int}>
+                Enquire About {stay.n}
+              </TLink>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+
 export function Stats() {
   return (
     <div className="stats">
@@ -281,7 +312,8 @@ export function ExperiencesTrack({ home = true }: { home?: boolean }) {
             )}
           </h2>
           <p>Six ways to spend a day in the valley, none of them on a timetable.</p>
-          <span className="hint"><i />Keep scrolling</span>
+          <span className="hint hint-d"><i />Keep scrolling</span>
+          <span className="hint hint-m"><i />Swipe to explore</span>
         </div>
         {experiences.map((experience, i) => (
           <div className={`xc${i % 2 ? " lo" : ""}`} key={experience.title}>
@@ -327,7 +359,6 @@ export function GalleryTiles() {
       {gallery.map((tile, i) => (
         <div
           className="gt rv"
-          data-c={tile.category}
           data-i={i}
           data-reveal="mask"
           tabIndex={0}
@@ -340,16 +371,6 @@ export function GalleryTiles() {
           <span>{tile.caption}</span>
         </div>
       ))}
-    </div>
-  );
-}
-
-export function GalleryFilters() {
-  return (
-    <div className="fl2" id="fl2">
-      <button className="on" data-f="All" type="button">All</button>
-      <button data-f="Landscapes" type="button">Landscapes</button>
-      <button data-f="Evenings" type="button">Evenings</button>
     </div>
   );
 }

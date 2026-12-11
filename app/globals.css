@@ -124,7 +124,14 @@ nav#nav.sc .lg img, nav#nav.light .lg img { filter: none }
 .nl a.on { box-shadow: 0 1px 0 currentColor }
 .nav-r { display: flex; gap: 12px; align-items: center }
 .nav-r .btn { padding: 12px 24px; font-size: 14px }
-.bg { display: none; background: none; border: 1px solid currentColor; border-radius: 99px; padding: 10px 18px; cursor: pointer; font: 500 14px var(--in) }
+.bg { display: none; align-items: center; justify-content: center; gap: 10px; min-height: 46px; background: none; border: 1px solid currentColor; border-radius: 99px; padding: 10px 18px; cursor: pointer; font: 500 14px var(--in); transition: background .35s, color .35s, border-color .35s; touch-action: manipulation; -webkit-tap-highlight-color: transparent }
+.bg-bars { position: relative; display: block; width: 20px; height: 12px; flex: none }
+.bg-bars i { position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: currentColor; transition: transform .45s var(--ease-out-expo), top .35s }
+.bg-bars i:first-child { top: 1px }
+.bg-bars i:last-child { top: 9px }
+.bg[aria-expanded="true"] .bg-bars i:first-child { top: 5px; transform: rotate(45deg) }
+.bg[aria-expanded="true"] .bg-bars i:last-child { top: 5px; transform: rotate(-45deg) }
+.bg-label { font: 600 11px/1 var(--in); letter-spacing: .16em; text-transform: uppercase }
 
 .menu {
   position: fixed; inset: 0; z-index: 70;
@@ -135,7 +142,13 @@ nav#nav.sc .lg img, nav#nav.light .lg img { filter: none }
   transition: clip-path .9s cubic-bezier(.7,0,.2,1);
 }
 .menu.o { clip-path: inset(0) }
+.menu-links { display: flex; flex-direction: column; gap: 4px; width: 100% }
 .menu a { font: 700 clamp(38px, 10vw, 68px)/1.15 var(--mn); letter-spacing: -.03em }
+.menu-links a { opacity: 0; transform: translateY(26px); transition: opacity .5s ease, transform .7s var(--ease-out-expo); transition-delay: calc(var(--i, 0) * 55ms + 100ms) }
+.menu.o .menu-links a { opacity: 1; transform: none }
+.menu-foot { position: absolute; left: 8vw; right: 8vw; bottom: calc(34px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: space-between; align-items: center; gap: 16px; font: 600 11px/1.4 var(--in); letter-spacing: .14em; text-transform: uppercase; opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .7s var(--ease-out-expo) }
+.menu.o .menu-foot { opacity: .72; transform: none; transition-delay: .5s }
+.menu-foot a { font: 600 11px/1.4 var(--in); letter-spacing: .14em; text-transform: uppercase }
 
 .hero {
   height: 100vh; height: 100svh; min-height: 600px;
@@ -146,9 +159,9 @@ nav#nav.sc .lg img, nav#nav.light .lg img { filter: none }
 .hv { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; background: var(--es); transform-origin: 70% 60% }
 .hero-video .sl { clip-path: none }
 .hero::after { content: ""; position: absolute; inset: 0; z-index: 3; background: linear-gradient(180deg, rgba(78,56,12,.5) 0%, rgba(78,56,12,.08) 38%, rgba(78,56,12,.72) 100%); pointer-events: none }
-.hc { position: absolute; z-index: 4; left: 5vw; right: 5vw; bottom: clamp(120px, 22vh, 220px); max-width: 1100px }
+.hc { position: absolute; z-index: 4; left: 5vw; right: 5vw; bottom: clamp(104px, 16vh, 180px); max-width: 1100px }
 .hero h1 { font-size: clamp(46px, 8.6vw, 136px) }
-.hero p:not(.lab) { max-width: 480px; margin: 26px 0 34px; font-size: 18px; line-height: 1.6; opacity: .92 }
+.hc .lab { margin-bottom: 20px }
 .hc .btn + .btn { margin-left: 10px }
 .hbar { position: absolute; z-index: 4; left: 5vw; right: 5vw; bottom: calc(30px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: flex-end; align-items: center; gap: 20px; flex-wrap: wrap }
 .bars { display: flex; gap: 10px; width: min(300px, 50vw) }
@@ -195,6 +208,9 @@ nav#nav.sc .lg img, nav#nav.light .lg img { filter: none }
 .chips span, .bd { font: 500 13px var(--in); padding: 7px 14px; border-radius: 99px; border: 1px solid rgba(250,247,242,.4); background: rgba(78,56,12,.35); backdrop-filter: blur(6px) }
 .bd { display: inline-block; margin-bottom: 14px; background: var(--grad); color: #1b1306; border: 0; font-weight: 600 }
 
+/* Mobile-only stay cards: every property, no collapsed tiles. */
+.stays-cards { display: none }
+
 .stats { margin-top: 12vh; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 36px 30px }
 .stat { position: relative; padding-top: 22px; --l: 0 }
 .stat::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: rgba(236,222,187,.5); transform-origin: left; transform: scaleX(var(--l)) }
@@ -223,8 +239,10 @@ nav#nav.sc .lg img, nav#nav.light .lg img { filter: none }
 .xi0 h2 { font-size: clamp(38px, 5vw, 76px) }
 .xi0 p:not(.lab) { margin-top: 22px; max-width: 380px; opacity: .9 }
 .hint { display: inline-flex; align-items: center; gap: 12px; margin-top: 34px; font: 600 13px var(--in); letter-spacing: .14em; text-transform: uppercase; color: var(--ch) }
+.hint-m { display: none }
 .hint i { display: block; width: 56px; height: 1px; background: var(--ch); transform-origin: left; animation: hint 2s ease-in-out infinite }
 @keyframes hint { 0%,100% { transform: scaleX(.3) } 50% { transform: scaleX(1) } }
+@keyframes swipe { 0%,100% { transform: translateX(0) scaleX(.5) } 50% { transform: translateX(12px) scaleX(1) } }
 .xc { width: min(70vw, 400px); height: min(60vh, 540px) }
 .xend { flex: none; width: min(54vw, 520px); padding: 0 4vw }
 .xend h3 { font: 700 clamp(32px, 3.6vw, 52px)/1.08 var(--mn); letter-spacing: -.03em; margin-bottom: 26px }
@@ -346,9 +364,6 @@ footer.dk { padding: 9vh 5vw calc(40px + env(safe-area-inset-bottom, 0px)); over
 .xl span { font-size: 14px; opacity: .65 }
 .xl p { opacity: .8 }
 
-.fl2 { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 6vh }
-.fl2 button { background: none; border: 1px solid var(--line); border-radius: 99px; padding: 11px 24px; font: 600 14px var(--in); cursor: pointer; transition: background .4s, color .4s, border-color .4s }
-.fl2 button.on { background: var(--grad); border-color: transparent; color: #1b1306 }
 .gal2 { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px }
 .gt { grid-column: span var(--s); height: var(--h); cursor: pointer }
 
@@ -417,13 +432,9 @@ footer.dk { padding: 9vh 5vw calc(40px + env(safe-area-inset-bottom, 0px)); over
 .link-line { position: relative; display: inline-block }
 .link-line::after { content: ""; position: absolute; left: 0; bottom: -0.18em; width: 100%; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .55s var(--ease-out-expo) }
 .link-line:hover::after, .link-line:focus-visible::after { transform: scaleX(1); transform-origin: left }
-.mark-sage { position: relative; display: inline-block; isolation: isolate; padding: 0.01em 0.13em 0.03em; color: var(--ink); font-weight: 800 }
-.mark-sage::before { content: ""; position: absolute; z-index: -1; inset: 0.04em -0.14em 0.02em -0.14em; background: rgba(214,189,122,.55); transform: rotate(-1.4deg); transform-origin: center }
-.dk .mark-sage, .hero .mark-sage, .band .mark-sage, .ph .mark-sage, .ex .mark-sage { color: var(--iv) }
-/* No painted highlight where the type already sits on a photograph. */
-.hero .mark-sage, .ph .mark-sage, .band .mark-sage, .day .mark-sage, .zm .mark-sage, .ex .mark-sage, .xc .mark-sage { padding: 0 }
-.hero .mark-sage::before, .ph .mark-sage::before, .band .mark-sage::before, .day .mark-sage::before, .zm .mark-sage::before, .ex .mark-sage::before, .xc .mark-sage::before { display: none }
-.dk .mark-sage::before { background: rgba(214,189,122,.27) }
+/* Emphasis is typographic only — never a painted highlight or dark ink over imagery. */
+.mark-sage { color: inherit; font-weight: inherit; padding: 0 }
+.mark-sage::before { display: none }
 .num { font: 600 14px/1 var(--in); letter-spacing: .14em; color: var(--gd) }
 .dropcap::first-letter { float: left; margin: .08em .08em 0 0; font-family: var(--mn); font-size: 4.4em; line-height: .72; font-weight: 700; color: var(--gd) }
 
@@ -471,39 +482,60 @@ footer.dk { padding: 9vh 5vw calc(40px + env(safe-area-inset-bottom, 0px)); over
   .fm-note a { display: inline-block; padding: 8px 0 }
   .pnav-b { min-height: 46px; min-width: 46px; touch-action: manipulation; -webkit-tap-highlight-color: transparent }
   .lbx, .lbn { min-width: 48px; min-height: 48px }
-  .fl2 button { min-height: 44px }
-  .bg { display: block }
+  .lg img { height: 44px }
+  .bg { display: inline-flex; min-width: 104px; background: rgba(250,247,242,.12); backdrop-filter: blur(12px) }
+  nav#nav.sc .bg, nav#nav.light .bg { background: rgba(36,28,14,.06) }
   .two, .mapw, .cg { grid-template-columns: 1fr }
   .stk { position: static; margin-bottom: 30px }
   .pair { grid-template-columns: 1fr }
   .pair .rv:first-child, .pair .rv:last-child { height: 60vw }
   .tl { grid-column: span 12; height: 64vw }
-  /* Our Stays: readable, tappable cards instead of tiny vertical strips. */
+  /* Hero: one clear statement, lower on the screen, sized for a phone. */
+  .hero { min-height: 560px }
+  .hc { left: 6vw; right: 6vw; bottom: calc(108px + env(safe-area-inset-bottom, 0px)) }
+  .hc .lab { margin-bottom: 16px }
+  .hero h1 { font-size: clamp(40px, 11.5vw, 62px); line-height: 1.04; letter-spacing: -.045em }
+  .hc .btn { padding: 14px 22px; font-size: 14px; touch-action: manipulation }
+  .hc .btn + .btn { margin-left: 8px }
+  .hbar { left: 6vw; right: 6vw; bottom: calc(20px + env(safe-area-inset-bottom, 0px)) }
+  .find { width: 100%; padding: 6px 6px 6px 16px }
+  .find select { font-size: 14px }
+  .find .btn { padding: 12px 18px; font-size: 13px }
+
+  /* Our Stays: all four properties as readable cards, no hidden tiles. */
   .dk > h2 { font-size: clamp(32px, 8.5vw, 52px) }
-  .ac { flex-direction: column; height: auto; gap: 10px; margin-top: 7vh }
-  .pn { flex: none; height: 80px; transition: height .7s cubic-bezier(.7,0,.2,1) }
-  .pn.o { height: min(76vh, 620px) }
-  .vn { writing-mode: horizontal-tb; transform: none; left: 20px; right: 20px; top: 0; bottom: 0; height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: clamp(20px, 5.5vw, 26px); white-space: normal }
-  .vn::after { content: "+"; flex: none; font: 400 24px/1 var(--in); color: var(--ch) }
-  .pn.o .vn { opacity: 0; visibility: hidden }
-  .pb { padding: 22px 20px 26px; max-height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch }
-  .pb h3 { font-size: clamp(30px, 8vw, 44px) }
-  .ti { font-size: 16px; margin: 10px 0 6px }
-  .pb p:not(.ti) { font-size: 14px; line-height: 1.55 }
-  .chips { gap: 6px; margin: 14px 0 20px }
-  .chips span { padding: 6px 11px; font-size: 12px }
-  .pb .btn { width: 100%; max-width: 340px; padding: 14px 22px; font-size: 14px; touch-action: manipulation }
-  .ex { overflow-x: auto; height: auto; min-height: 0 }
-  .trk { height: auto; padding: 12vh 5vw }
-  .xc { height: 58vh }
+  .ac { display: none }
+  .stays-cards { display: grid; gap: 16px; margin-top: 6vh }
+  .sc-card { position: relative; min-height: 280px; border-radius: 18px; overflow: hidden; display: flex; align-items: flex-end; color: var(--iv); isolation: isolate }
+  .sc-card .im { inset: -8% 0; transition: transform 1.6s var(--ease-out-expo) }
+  .sc-card::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(78,56,12,.3), rgba(78,56,12,.62) 42%, rgba(78,56,12,.92)) }
+  .sc-body { position: relative; z-index: 2; width: 100%; padding: 22px 20px 24px }
+  .sc-k { font: 600 11px/1 var(--in); letter-spacing: .18em; color: var(--ch); margin-bottom: 12px }
+  .sc-body h3 { font-size: clamp(30px, 8vw, 42px); letter-spacing: -.03em }
+  .sc-t { font: 600 15px/1.4 var(--mn); color: var(--ch); margin: 12px 0 8px }
+  .sc-d { font-size: 13px; line-height: 1.55; opacity: .9 }
+  .sc-body .chips { gap: 6px; margin: 14px 0 18px }
+  .sc-body .chips span { padding: 6px 11px; font-size: 11px }
+  .sc-body .btn { width: 100%; max-width: 340px; padding: 13px 20px; font-size: 14px; touch-action: manipulation }
+  .ex { overflow-x: auto; height: auto; min-height: 0; scroll-snap-type: x mandatory; scroll-padding-left: 6vw; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch }
+  .trk { height: auto; padding: 12vh 6vw 10vh; gap: 16px }
+  .xi0, .xc, .xend { scroll-snap-align: start }
+  .xi0 { width: 86vw; padding-right: 0 }
+  .xi0 h2 { font-size: clamp(38px, 10vw, 58px) }
+  .xi0 p:not(.lab) { font-size: 15px }
+  .hint-d { display: none }
+  .hint-m { display: inline-flex }
+  .hint-m i { animation: swipe 2.1s ease-in-out infinite }
+  .xc { width: 82vw; height: 54vh; min-height: 320px }
   .xc.lo { margin-top: 0 }
-  .xi0 { width: 80vw }
-  .xend { width: 70vw }
+  .xend { width: 74vw }
   .st, .xl > div { grid-template-columns: 1fr }
   .st:nth-child(even) .st-i { order: 0 }
   .st-i { height: 70vw }
   .gt { grid-column: span 12; height: 64vw }
   .ph { height: 60vh }
+  .ph::after { background: linear-gradient(180deg, rgba(78,56,12,.55), rgba(78,56,12,.25) 42%, rgba(78,56,12,.8)) }
+  .eyebrow.truncate { white-space: normal; overflow: visible; text-overflow: clip }
   .xp, .cue { display: none }
   .dy-l { top: 96px }
   footer.dk { padding: 7vh 5vw 32px }

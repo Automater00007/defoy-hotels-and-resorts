@@ -284,7 +284,10 @@ export default function SiteMotion() {
       [4, 4, 4],
     ];
     const HEIGHTS = ["34vw", "26vw", "30vw", "28vw"];
+    const isPhone = window.matchMedia("(max-width: 860px)");
     const lay = (items: HTMLElement[]) => {
+      // Inline custom properties beat the CSS media query, so set them per breakpoint.
+      const phone = isPhone.matches;
       let i = 0;
       let row = 0;
       while (i < items.length) {
@@ -292,8 +295,8 @@ export default function SiteMotion() {
         const left = items.length - i;
         if (left < spans.length) spans = left === 1 ? [12] : [6, 6];
         spans.forEach((span, j) => {
-          items[i + j].style.setProperty("--s", String(span));
-          items[i + j].style.setProperty("--h", HEIGHTS[row % HEIGHTS.length]);
+          items[i + j].style.setProperty("--s", phone ? "12" : String(span));
+          items[i + j].style.setProperty("--h", phone ? "64vw" : HEIGHTS[row % HEIGHTS.length]);
         });
         i += spans.length;
         row += 1;
@@ -301,10 +304,16 @@ export default function SiteMotion() {
     };
     const allTiles = $$<HTMLElement>(".gt");
     if (allTiles.length) lay(allTiles);
+    const onBreakpoint = () => {
+      if (!allTiles.length) return;
+      lay(allTiles);
+      ScrollTrigger.refresh();
+    };
+    isPhone.addEventListener("change", onBreakpoint);
 
-    const visibleTiles = () => allTiles.filter((tile) => tile.style.display !== "none");
+    const visibleTiles = () => allTiles;
 
-    /* Accordion, FAQ, lightbox, filters, stay finder and section dots. */
+    /* Accordion, FAQ, lightbox, stay finder and section dots. */
     const openPanel = (panel: HTMLElement) => {
       $$(".pn").forEach((node) => node.classList.toggle("o", node === panel));
     };
@@ -372,35 +381,6 @@ export default function SiteMotion() {
         } else if (value) {
           window.open(value, "_blank", "noopener,noreferrer");
         }
-      }
-      const filter = target.closest<HTMLButtonElement>("#fl2 button");
-      if (filter) {
-        $$("#fl2 button").forEach((button) => button.classList.toggle("on", button === filter));
-        const wanted = filter.dataset.f || "All";
-        gsap.to(allTiles, {
-          opacity: 0,
-          scale: 0.96,
-          duration: reduce ? 0 : 0.35,
-          onComplete: () => {
-            allTiles.forEach((tile) => {
-              tile.style.display = wanted === "All" || tile.dataset.c === wanted ? "" : "none";
-            });
-            const shown = visibleTiles();
-            lay(shown);
-            gsap.fromTo(
-              shown,
-              { opacity: 0, scale: 0.97 },
-              {
-                opacity: 1,
-                scale: 1,
-                duration: reduce ? 0 : 0.9,
-                stagger: 0.06,
-                ease: "power3.out",
-              },
-            );
-            ScrollTrigger.refresh();
-          },
-        });
       }
       const tile = target.closest<HTMLElement>(".gt");
       if (tile) openLightbox(visibleTiles().indexOf(tile), true);
@@ -806,6 +786,37 @@ export default function SiteMotion() {
     };
 
     anim();
+
+    /* Phones: gentle, scroll-linked depth instead of a static feed. */
+    if (window.matchMedia("(max-width: 860px)").matches && !reduce) {
+      $$<HTMLElement>(".sc-card").forEach((card) => {
+        const image = card.querySelector<HTMLElement>(".im");
+        if (image) {
+          gsap.fromTo(
+            image,
+            { yPercent: -5 },
+            {
+              yPercent: 5,
+              ease: "none",
+              scrollTrigger: { trigger: card, start: "top bottom", end: "bottom top", scrub: true },
+            },
+          );
+        }
+      });
+      const mobileEx = $(".ex");
+      const exCards = $$(".ex .xc");
+      if (mobileEx && exCards.length) {
+        gsap.from(exCards, {
+          opacity: 0,
+          y: 36,
+          stagger: 0.08,
+          duration: 1,
+          ease: "power3.out",
+          scrollTrigger: { trigger: mobileEx, start: "top 80%" },
+        });
+      }
+    }
+
     ScrollTrigger.refresh();
 
     let revealTimer: ReturnType<typeof setTimeout> | undefined;
@@ -845,6 +856,7 @@ export default function SiteMotion() {
       document.removeEventListener("mouseover", onOver);
       document.removeEventListener("focusin", onFocus);
       document.removeEventListener("keydown", onKey);
+      isPhone.removeEventListener("change", onBreakpoint);
       killAll();
     };
   }, [pathname]);

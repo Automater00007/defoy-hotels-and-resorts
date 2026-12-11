@@ -56,18 +56,34 @@ export default function SiteNav() {
             type="button"
             aria-expanded={open}
             aria-controls="menu"
+            aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((value) => !value)}
           >
-            {open ? "Close" : "Menu"}
+            <span className="bg-bars" aria-hidden="true"><i /><i /></span>
+            <span className="bg-label">{open ? "Close" : "Menu"}</span>
           </button>
         </div>
       </nav>
       <div className={open ? "menu o" : "menu"} id="menu" aria-hidden={!open}>
-        {mobileNav.map((item) => (
-          <TLink key={item.href} href={item.href} tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>
-            {item.label}
+        <nav className="menu-links" aria-label="Mobile">
+          {mobileNav.map((item, i) => (
+            <TLink
+              key={item.href}
+              href={item.href}
+              tabIndex={open ? 0 : -1}
+              onClick={() => setOpen(false)}
+              style={{ ["--i" as string]: String(i) }}
+            >
+              {item.label}
+            </TLink>
+          ))}
+        </nav>
+        <div className="menu-foot">
+          <span>Kashmir · Lidder valley</span>
+          <TLink href="/contact" className="link-line" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>
+            Plan your stay →
           </TLink>
-        ))}
+        </div>
       </div>
     </>
   );
