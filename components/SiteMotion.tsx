@@ -594,7 +594,7 @@ export default function SiteMotion() {
       }
 
       if ($(".hero")) {
-        gsap.to("#sls", {
+        gsap.to(".hero-video .hv, #sls", {
           scale: 1.14,
           yPercent: 10,
           ease: "none",
@@ -767,7 +767,8 @@ export default function SiteMotion() {
 
     const reveal = () => {
       if ($(".hero")) {
-        slide(0, true);
+        // The film replaces the image slideshow; keep the still frame visible underneath it.
+        if (!$(".hero-video")) slide(0, true);
         gsap.to(".hero h1 .w i", {
           yPercent: 0,
           stagger: 0.09,

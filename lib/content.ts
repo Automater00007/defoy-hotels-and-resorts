@@ -329,11 +329,6 @@ export const faqs = [
 
 export const principles = [
   {
-    title: "Small by design",
-    body: "Few rooms, quiet corridors and a team that remembers the small things. Our stays feel like a house you have been given the keys to.",
-    path: "M4 52L22 18l10 16 8-10 20 28Z",
-  },
-  {
     title: "Rooted in the valley",
     body: "Our first properties sit beside the Lidder, with Aru, Betaab and Baisaran a short drive away. The valley is the reason we are here.",
     path: "M4 26q9-9 18 0t18 0t18 0M4 42q9-9 18 0t18 0t18 0",

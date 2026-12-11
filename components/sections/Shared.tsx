@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import TLink from "@/components/ui/TLink";
+import HeroVideo from "@/components/ui/HeroVideo";
 import EnquiryForm from "@/components/EnquiryForm";
 import {
   daySteps,
@@ -23,12 +24,12 @@ export function Bg({ k, className = "im" }: { k: ImgKey; className?: string }) {
 
 export function Hero() {
   return (
-    <header className="hero dk">
+    <header className="hero dk hero-video">
+      {/* Still frame underneath the film: visible while it loads and if autoplay is blocked. */}
       <div id="sls">
         <div className="sl"><Bg k="hero-fire" className="si" /></div>
-        <div className="sl"><Bg k="hero-snow" className="si" /></div>
-        <div className="sl"><Bg k="hero-pool" className="si" /></div>
       </div>
+      <HeroVideo />
       <canvas className="dust" id="dust" aria-hidden="true" />
       <div className="cue"><i />Scroll</div>
       <div className="hc">
@@ -45,7 +46,6 @@ export function Hero() {
         </div>
       </div>
       <div className="hbar f">
-        <div className="bars" id="bars"><b><i /></b><b><i /></b><b><i /></b></div>
         <div className="find">
           <select id="sel" aria-label="Choose a stay" defaultValue="https://jaderiverresort.defoy.in/">
             <option value="https://jaderiverresort.defoy.in/">Jade River Resort</option>

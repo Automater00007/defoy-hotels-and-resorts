@@ -115,9 +115,9 @@ nav#nav {
   color: var(--iv);
   transition: transform .7s cubic-bezier(.2,.8,.2,1), background .5s, color .5s;
 }
-nav#nav.sc { background: rgba(250,247,242,.88); backdrop-filter: blur(16px); color: var(--ink) }
+nav#nav.sc, nav#nav.light { background: rgba(250,247,242,.9); backdrop-filter: blur(16px); color: var(--ink) }
 .lg img { height: 54px; display: block; filter: brightness(0) invert(1) drop-shadow(0 2px 7px rgba(20,14,4,.45)); transition: filter .4s }
-nav#nav.sc .lg img { filter: none }
+nav#nav.sc .lg img, nav#nav.light .lg img { filter: none }
 .nl { display: flex; gap: 34px; font: 500 14px var(--in) }
 .nl a { opacity: .85; transition: opacity .3s }
 .nl a:hover, .nl a.on { opacity: 1 }
@@ -143,12 +143,14 @@ nav#nav.sc .lg img { filter: none }
 }
 .sl { position: absolute; inset: 0; overflow: hidden; clip-path: circle(0% at 78% 68%) }
 .si { position: absolute; inset: 0; background-size: cover; background-position: center; transform-origin: 70% 60% }
+.hv { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; background: var(--es); transform-origin: 70% 60% }
+.hero-video .sl { clip-path: none }
 .hero::after { content: ""; position: absolute; inset: 0; z-index: 3; background: linear-gradient(180deg, rgba(78,56,12,.5) 0%, rgba(78,56,12,.08) 38%, rgba(78,56,12,.72) 100%); pointer-events: none }
 .hc { position: absolute; z-index: 4; left: 5vw; right: 5vw; bottom: clamp(120px, 22vh, 220px); max-width: 1100px }
 .hero h1 { font-size: clamp(46px, 8.6vw, 136px) }
 .hero p:not(.lab) { max-width: 480px; margin: 26px 0 34px; font-size: 18px; line-height: 1.6; opacity: .92 }
 .hc .btn + .btn { margin-left: 10px }
-.hbar { position: absolute; z-index: 4; left: 5vw; right: 5vw; bottom: calc(30px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap }
+.hbar { position: absolute; z-index: 4; left: 5vw; right: 5vw; bottom: calc(30px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: flex-end; align-items: center; gap: 20px; flex-wrap: wrap }
 .bars { display: flex; gap: 10px; width: min(300px, 50vw) }
 .bars b { flex: 1; height: 2px; background: rgba(250,247,242,.3); position: relative; overflow: hidden }
 .bars i { position: absolute; inset: 0; background: var(--gl); transform-origin: left; transform: scaleX(0) }
@@ -311,6 +313,8 @@ footer.dk { padding: 9vh 5vw calc(40px + env(safe-area-inset-bottom, 0px)); over
 .pnav-b { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 99px; border: 1px solid rgba(250,247,242,.45); background: rgba(36,28,14,.86); color: var(--iv); font: 600 13px/1 var(--in); letter-spacing: .02em; cursor: pointer; box-shadow: 0 6px 24px rgba(20,14,4,.2); backdrop-filter: blur(10px); transition: background .35s, color .35s, transform .35s, border-color .35s }
 .pnav-b:hover { background: var(--grad); border-color: transparent; color: #1b1306; transform: translateY(-3px) }
 .pnav-b span[aria-hidden] { font-size: 16px; line-height: 1 }
+.pnav-top { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .35s, visibility .35s }
+.pnav-top.on { opacity: 1; visibility: visible; pointer-events: auto }
 
 .page { display: none }
 .pt { position: fixed; inset: 0; z-index: 99; display: none; clip-path: inset(100% 0% 0% 0%); pointer-events: none; will-change: clip-path; background: linear-gradient(115deg, #1b1306 0%, #775611 52%, #241c0e 100%) }
@@ -416,7 +420,10 @@ footer.dk { padding: 9vh 5vw calc(40px + env(safe-area-inset-bottom, 0px)); over
 .mark-sage { position: relative; display: inline-block; isolation: isolate; padding: 0.01em 0.13em 0.03em; color: var(--ink); font-weight: 800 }
 .mark-sage::before { content: ""; position: absolute; z-index: -1; inset: 0.04em -0.14em 0.02em -0.14em; background: rgba(214,189,122,.55); transform: rotate(-1.4deg); transform-origin: center }
 .dk .mark-sage, .hero .mark-sage, .band .mark-sage, .ph .mark-sage, .ex .mark-sage { color: var(--iv) }
-.dk .mark-sage::before, .hero .mark-sage::before, .band .mark-sage::before, .ph .mark-sage::before, .ex .mark-sage::before { background: rgba(214,189,122,.42) }
+/* No painted highlight where the type already sits on a photograph. */
+.hero .mark-sage, .ph .mark-sage, .band .mark-sage, .day .mark-sage, .zm .mark-sage, .ex .mark-sage, .xc .mark-sage { padding: 0 }
+.hero .mark-sage::before, .ph .mark-sage::before, .band .mark-sage::before, .day .mark-sage::before, .zm .mark-sage::before, .ex .mark-sage::before, .xc .mark-sage::before { display: none }
+.dk .mark-sage::before { background: rgba(214,189,122,.27) }
 .num { font: 600 14px/1 var(--in); letter-spacing: .14em; color: var(--gd) }
 .dropcap::first-letter { float: left; margin: .08em .08em 0 0; font-family: var(--mn); font-size: 4.4em; line-height: .72; font-weight: 700; color: var(--gd) }
 
@@ -462,7 +469,7 @@ footer.dk { padding: 9vh 5vw calc(40px + env(safe-area-inset-bottom, 0px)); over
   .fc li a, .fbar a, .ct a { display: inline-block; padding: 7px 0; }
   .link-line { padding: 10px 0 }
   .fm-note a { display: inline-block; padding: 8px 0 }
-  .pnav-b { min-height: 44px }
+  .pnav-b { min-height: 46px; min-width: 46px; touch-action: manipulation; -webkit-tap-highlight-color: transparent }
   .lbx, .lbn { min-width: 48px; min-height: 48px }
   .fl2 button { min-height: 44px }
   .bg { display: block }
@@ -471,10 +478,21 @@ footer.dk { padding: 9vh 5vw calc(40px + env(safe-area-inset-bottom, 0px)); over
   .pair { grid-template-columns: 1fr }
   .pair .rv:first-child, .pair .rv:last-child { height: 60vw }
   .tl { grid-column: span 12; height: 64vw }
-  .ac { flex-direction: column; height: auto }
-  .pn { flex: none; height: 96px; transition: height .9s cubic-bezier(.7,0,.2,1) }
-  .pn.o { height: 620px }
-  .vn { writing-mode: horizontal-tb; transform: none; left: 24px; top: 30px; bottom: auto }
+  /* Our Stays: readable, tappable cards instead of tiny vertical strips. */
+  .dk > h2 { font-size: clamp(32px, 8.5vw, 52px) }
+  .ac { flex-direction: column; height: auto; gap: 10px; margin-top: 7vh }
+  .pn { flex: none; height: 80px; transition: height .7s cubic-bezier(.7,0,.2,1) }
+  .pn.o { height: min(76vh, 620px) }
+  .vn { writing-mode: horizontal-tb; transform: none; left: 20px; right: 20px; top: 0; bottom: 0; height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: clamp(20px, 5.5vw, 26px); white-space: normal }
+  .vn::after { content: "+"; flex: none; font: 400 24px/1 var(--in); color: var(--ch) }
+  .pn.o .vn { opacity: 0; visibility: hidden }
+  .pb { padding: 22px 20px 26px; max-height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch }
+  .pb h3 { font-size: clamp(30px, 8vw, 44px) }
+  .ti { font-size: 16px; margin: 10px 0 6px }
+  .pb p:not(.ti) { font-size: 14px; line-height: 1.55 }
+  .chips { gap: 6px; margin: 14px 0 20px }
+  .chips span { padding: 6px 11px; font-size: 12px }
+  .pb .btn { width: 100%; max-width: 340px; padding: 14px 22px; font-size: 14px; touch-action: manipulation }
   .ex { overflow-x: auto; height: auto; min-height: 0 }
   .trk { height: auto; padding: 12vh 5vw }
   .xc { height: 58vh }
@@ -489,11 +507,14 @@ footer.dk { padding: 9vh 5vw calc(40px + env(safe-area-inset-bottom, 0px)); over
   .xp, .cue { display: none }
   .dy-l { top: 96px }
   footer.dk { padding: 7vh 5vw 32px }
-  .fl { margin-bottom: 5vh }
+  .fl { margin-bottom: 5vh; align-items: flex-start; gap: 20px }
+  .fl img { display: block; width: min(68vw, 190px); height: auto; object-fit: contain }
+  .fb p:first-of-type { font-size: clamp(24px, 7vw, 30px) }
   .fc { grid-template-columns: 1fr; gap: 32px; padding-top: 34px }
   .fbar { flex-direction: column; align-items: flex-start }
-  .pnav { right: 5vw; bottom: calc(14px + env(safe-area-inset-bottom, 0px)) }
-  .pnav-b { padding: 10px 13px; font-size: 12px }
+  .pnav { right: max(16px, 5vw); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); gap: 8px }
+  .pnav-b { padding: 12px 15px; font-size: 12px; gap: 6px }
+  .pnav-b span[aria-hidden] { font-size: 18px }
 }
 
 @media (prefers-reduced-motion: reduce) {

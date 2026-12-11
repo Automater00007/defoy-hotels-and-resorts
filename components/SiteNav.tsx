@@ -9,6 +9,10 @@ export default function SiteNav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
+  // Editorial pages open on ivory; the nav needs its solid treatment at scroll 0.
+  const onIvoryPage =
+    pathname === "/experiences" || (pathname?.startsWith("/post") ?? false);
+
   useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
@@ -28,7 +32,7 @@ export default function SiteNav() {
 
   return (
     <>
-      <nav id="nav" aria-label="Primary">
+      <nav id="nav" className={onIvoryPage ? "light" : undefined} aria-label="Primary">
         <TLink className="lg" href="/" aria-label="Defoy home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="logo-img" src="/logo.png" alt="Defoy Hotels & Resorts" />

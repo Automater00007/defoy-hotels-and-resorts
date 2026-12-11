@@ -18,10 +18,24 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
   const curtain = useRef<HTMLDivElement>(null);
   const first = useRef(true);
 
+  /* Lenis drives its own scroll target, so a plain window.scrollTo gets
+     overridden by its next frame. Reset both together. */
+  const resetScroll = useCallback(() => {
+    const instance = (
+      window as unknown as {
+        __defoyLenis?: {
+          scrollTo: (target: number, options?: { immediate?: boolean; force?: boolean }) => void;
+        } | null;
+      }
+    ).__defoyLenis;
+    if (instance) instance.scrollTo(0, { immediate: true, force: true });
+    window.scrollTo(0, 0);
+  }, []);
+
   const navigate = useCallback(
     (href: string) => {
       if (href === pathname || !curtain.current) {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        resetScroll();
         return;
       }
       gsap
@@ -33,6 +47,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
           ease: "power3.inOut",
           onComplete: () => {
             (window as unknown as { __defoyRevertPins?: () => void }).__defoyRevertPins?.();
+            resetScroll();
             try {
               const depth = Number(sessionStorage.getItem("defoy:nav-depth") || 0);
               sessionStorage.setItem("defoy:nav-depth", String(depth + 1));
@@ -43,7 +58,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
           },
         });
     },
-    [pathname, router],
+    [pathname, resetScroll, router],
   );
 
   useEffect(() => {
@@ -56,7 +71,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
       first.current = false;
       return;
     }
-    window.scrollTo(0, 0);
+    resetScroll();
     if (!curtain.current) return;
     const el = curtain.current;
     const tl = gsap
@@ -78,7 +93,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
       tl.kill();
       window.clearTimeout(failsafe);
     };
-  }, [pathname]);
+  }, [pathname, resetScroll]);
 
   const isStudio = pathname?.startsWith("/studio") ?? false;
 
