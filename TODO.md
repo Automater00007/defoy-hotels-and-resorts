@@ -29,3 +29,4 @@
 
 - [x] 20. Fix hero spacing so the heading, buttons and stay finder never collide at any width.
 - [x] 21. Responsive/error audit (320–1440px, all routes): no overflow, no console errors, no broken images, 44px mobile tap targets.
+- [x] 22. Add the three hero-final video versions with a `?video=` switch for side-by-side testing (default unchanged).

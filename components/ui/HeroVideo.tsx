@@ -1,14 +1,31 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+
+/* Hero film options. Pick one with ?video=web | webm | master (default: hero). */
+const VIDEOS = {
+  hero: "/Video/hero.mp4",
+  web: "/hero-final-web.mp4",
+  webm: "/hero-final.webm",
+  master: "/hero-final-master.mp4",
+} as const;
+
+type VideoKey = keyof typeof VIDEOS;
 
 /** Self-hosted hero film. Muted + inline so it autoplays on phones as well. */
 export default function HeroVideo() {
   const ref = useRef<HTMLVideoElement>(null);
+  const [source, setSource] = useState<string>(VIDEOS.hero);
+
+  useEffect(() => {
+    const choice = new URLSearchParams(window.location.search).get("video");
+    if (choice && choice in VIDEOS) setSource(VIDEOS[choice as VideoKey]);
+  }, []);
 
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
+    video.load();
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       video.pause();
@@ -35,23 +52,24 @@ export default function HeroVideo() {
       window.removeEventListener("click", retry);
       video.pause();
     };
-  }, []);
+  }, [source]);
+
+  const poster = source === VIDEOS.hero ? "/img/hero-fire.webp" : "/hero-final-poster.jpg";
 
   return (
     <video
       ref={ref}
       className="hv"
+      src={source}
       autoPlay
       muted
       loop
       playsInline
       preload="auto"
-      poster="/img/hero-fire.webp"
+      poster={poster}
       aria-hidden="true"
       tabIndex={-1}
       disablePictureInPicture
-    >
-      <source src="/Video/hero.mp4" type="video/mp4" />
-    </video>
+    />
   );
 }
