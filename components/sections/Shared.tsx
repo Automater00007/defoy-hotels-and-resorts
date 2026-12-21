@@ -35,7 +35,7 @@ export function Hero() {
       <div className="hc">
         <p className="lab f">Kashmir · Lidder valley</p>
         <h1 data-split>Life, slowed by the <em className="mark-sage">valley.</em></h1>
-        <div className="f">
+        <div className="f hc-actions">
           <TLink className="btn" href="/stays">Explore Our Stays</TLink>
           <TLink className="btn gh" href="/about">Our Story</TLink>
         </div>

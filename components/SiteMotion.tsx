@@ -271,10 +271,11 @@ export default function SiteMotion() {
         .map((word) => `<span>${word}</span>`)
         .join(" ");
     });
-    gsap.set(".w i", { yPercent: 115 });
-    gsap.set(".hero .f, .ph .f", { opacity: 0, y: 30 });
-    gsap.set(".dy-s", { opacity: 0, y: 50 });
-    gsap.set(".dy-s:first-child", { opacity: 1, y: 0 });
+    /* Only set elements that exist on this route — GSAP warns on empty targets. */
+    if ($(".w i")) gsap.set(".w i", { yPercent: 115 });
+    if ($(".hero .f, .ph .f")) gsap.set(".hero .f, .ph .f", { opacity: 0, y: 30 });
+    if ($(".dy-s")) gsap.set(".dy-s", { opacity: 0, y: 50 });
+    if ($(".dy-s:first-child")) gsap.set(".dy-s:first-child", { opacity: 1, y: 0 });
 
     /* Masonry-style gallery rows from the prototype. */
     const ROWS = [

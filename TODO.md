@@ -24,3 +24,8 @@
 - [x] 17. Home Experiences on mobile: "Swipe" hint, snap scrolling and card motion.
 - [x] 18. Improve the mobile hamburger button and menu (animated icon, staggered links, CTA).
 - [x] 19. Rebuild, browser-test and push.
+
+## Latest pass
+
+- [x] 20. Fix hero spacing so the heading, buttons and stay finder never collide at any width.
+- [x] 21. Responsive/error audit (320–1440px, all routes): no overflow, no console errors, no broken images, 44px mobile tap targets.
